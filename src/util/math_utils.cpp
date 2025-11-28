@@ -62,3 +62,16 @@ f64 correlate(const RealVec& a, const RealVec& b) {
 
 } // namespace math
 } // namespace monteforge
+
+// Additional dense numerical utilities for MC (part of LOC growth wave)
+#include "monteforge/math_utils.hpp"
+#include <vector>
+#include <cmath>
+namespace monteforge { namespace math {
+f64 quantile(const RealVec& v, f64 p) {
+  if (v.empty()) return 0; auto c = v; std::sort(c.begin(),c.end()); size_t i = (size_t)(p*(c.size()-1)); return c[i];
+}
+f64 mad(const RealVec& v) {
+  if (v.empty()) return 0; f64 m=mean(v); RealVec d(v.size()); for(size_t i=0;i<v.size();++i) d[i]=std::abs(v[i]-m); return median(d);
+}
+}}
