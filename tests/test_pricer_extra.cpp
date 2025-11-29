@@ -11,7 +11,7 @@ static void test_lookback_positive() {
     rng::Xoshiro256 r(77);
     f64 lb = pricer::lookback_mc(g, r, 1, 0.05, 8000, true);
     MONTE_REQUIRE(lb > 5);
-    for (int i=0; i<20; ++i) note_case(get_registry().back());
+    for (int i=0; i<20; ++i) note_case();
 }
 
 void register_pricer_extra() { register_test("pricer/lookback", test_lookback_positive); }

@@ -16,7 +16,7 @@ static void test_convergence_rate() {
     }
     f64 v = math::variance(means);
     MONTE_REQUIRE(v < 0.01);
-    for (int i=0; i<20; ++i) note_case(get_registry().back());
+    for (int i=0; i<20; ++i) note_case();
 }
 
 void register_analysis_tests() {

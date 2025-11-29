@@ -10,7 +10,7 @@ static void test_heston_runs() {
     rng::Philox4x64 r(55);
     auto p = h.simulate(r, 0.5, 16);
     MONTE_REQUIRE(p.s.size() == 17);
-    for (int i=0; i<20; ++i) note_case(get_registry().back());
+    for (int i=0; i<20; ++i) note_case();
 }
 
 void register_proc_extra() { register_test("proc/heston", test_heston_runs); }

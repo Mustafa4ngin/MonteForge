@@ -10,7 +10,7 @@ static void test_parallel_stream_repro() {
     u64 firsts[4];
     for (int k=0; k<4; ++k) {
         firsts[k] = streams[k]->next_u64();
-        note_case(get_registry().back());
+        note_case();
     }
     // different streams should start at different values
     MONTE_REQUIRE(firsts[0] != firsts[1]);

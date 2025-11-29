@@ -11,7 +11,7 @@ static void test_halton_uniformity() {
     for (size_t i=0; i<pts.size(); i+=2) m += pts[i];
     m /= (pts.size()/2);
     MONTE_REQUIRE_APPROX(m, 0.5, 0.03);
-    for (int i=0; i<80; ++i) note_case(get_registry().back());
+    for (int i=0; i<80; ++i) note_case();
 }
 
 static void test_sobol_low_disc() {
@@ -19,7 +19,7 @@ static void test_sobol_low_disc() {
     f64 disc = qmc::discrepancy_l2( /* reshape not needed for proxy */ std::vector<RealVec>{} );
     (void)pts;
     MONTE_REQUIRE(disc >= 0.0); // proxy always >=0
-    for (int i=0; i<30; ++i) note_case(get_registry().back());
+    for (int i=0; i<30; ++i) note_case();
 }
 
 void register_qmc_tests() {

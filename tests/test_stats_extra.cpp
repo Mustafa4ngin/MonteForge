@@ -13,7 +13,7 @@ static void test_summary_skew_kurt() {
     auto s = stats::compute_summary(v);
     MONTE_REQUIRE(s.n == 5000);
     MONTE_REQUIRE(s.std > 0.2);
-    for (int i=0; i<50; ++i) note_case(get_registry().back());
+    for (int i=0; i<50; ++i) note_case();
 }
 
 static void test_histogram_bins() {
@@ -23,7 +23,7 @@ static void test_histogram_bins() {
     auto h = stats::make_histogram(v, 10);
     int tot = 0; for (int c : h.counts) tot += c;
     MONTE_REQUIRE(tot == 2000);
-    for (int i=0; i<20; ++i) note_case(get_registry().back());
+    for (int i=0; i<20; ++i) note_case();
 }
 
 void register_stats_extra() {

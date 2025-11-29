@@ -15,12 +15,14 @@ int run_all_tests() {
         total_tests++;
         tc.assertions = 0;
         tc.failures = 0;
+        current_test() = &tc;
         try {
             tc.fn();
         } catch (const std::exception& ex) {
             tc.failures++;
             std::fprintf(stderr, "EXCEPTION in %s: %s\n", tc.name.c_str(), ex.what());
         }
+        current_test() = nullptr;
         total_assert += tc.assertions;
         total_fail += tc.failures;
         if (tc.failures > 0) {

@@ -19,7 +19,7 @@ static void test_binary_roundtrip() {
     MONTE_REQUIRE(v2.size() == v.size());
     MONTE_REQUIRE(seed2 == 123);
     std::remove(p.c_str());
-    for (int i=0; i<30; ++i) note_case(get_registry().back());
+    for (int i=0; i<30; ++i) note_case();
 }
 
 void register_io_tests() {

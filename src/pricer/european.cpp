@@ -24,12 +24,16 @@ f64 black_scholes_put(f64 S, f64 K, f64 T, f64 r, f64 sigma) {
 f64 european_mc(const process::GBM& gbm, rng::Rng& rng, f64 T, f64 K, f64 r, long n_paths, bool is_call) {
     f64 sum = 0;
     for (long i=0; i<n_paths; ++i) {
-        auto path = gbm.simulate(rng, T, 1); // one step exact enough for GBM
+        auto path = gbm.simulate(rng, T, 1);
         f64 ST = path.s.back();
         f64 payoff = is_call ? std::max(ST - K, 0.0) : std::max(K - ST, 0.0);
         sum += payoff * std::exp(-r * T);
     }
     return sum / n_paths;
+}
+
+f64 put_call_parity_price(f64 call_price, f64 S, f64 K, f64 T, f64 r) {
+    return call_price + K * std::exp(-r*T) - S;
 }
 
 } // namespace pricer

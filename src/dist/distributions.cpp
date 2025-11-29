@@ -16,11 +16,13 @@ f64 Exponential::cdf(f64 x) const { return x >= 0 ? 1 - std::exp(-lambda_ * x) :
 f64 Exponential::icdf(f64 p) const { return -std::log(1 - p) / lambda_; }
 
 f64 Normal::sample(rng::Rng& r) {
-    // Box-Muller
-    f64 u1 = r.next_f64_open();
+    // Box-Muller with safety
+    f64 u1 = std::max(1e-300, r.next_f64_open());
     f64 u2 = r.next_f64_open();
     f64 r_ = std::sqrt(-2 * std::log(u1));
     f64 z = r_ * std::cos(2 * PI * u2);
+    // clamp extreme
+    if (z > 8) z = 8; if (z < -8) z = -8;
     return mu_ + sigma_ * z;
 }
 f64 Normal::pdf(f64 x) const {

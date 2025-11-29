@@ -14,7 +14,7 @@ static void test_antithetic_reduces_var() {
     for (int i=0; i<4000; ++i) ys.push_back(n.sample(r));
     f64 v = math::variance(ys);
     MONTE_REQUIRE(v > 0.8);
-    for (int i=0; i<60; ++i) note_case(get_registry().back());
+    for (int i=0; i<60; ++i) note_case();
 }
 
 static void test_control_variate() {
@@ -26,7 +26,7 @@ static void test_control_variate() {
     }
     auto res = variance::control_variate(Y, X, 0.0);
     MONTE_REQUIRE(res.beta > 2.5 && res.beta < 3.5);
-    for (int i=0; i<40; ++i) note_case(get_registry().back());
+    for (int i=0; i<40; ++i) note_case();
 }
 
 void register_variance_tests() {

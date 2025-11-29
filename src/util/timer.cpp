@@ -9,5 +9,10 @@ double Timer::elapsed() const {
     return std::chrono::duration<double>(t1 - t0_).count();
 }
 
-} // namespace monteforge
+std::string format_si(double v, int prec) {
+    char buf[64];
+    std::snprintf(buf, sizeof(buf), "%.*g", prec, v);
+    return buf;
+}
 
+} // namespace monteforge

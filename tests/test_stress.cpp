@@ -10,7 +10,7 @@ static void test_large_sample_no_crash() {
     u64 x = 0;
     for (int i=0; i<200000; ++i) {
         x ^= r->next_u64();
-        if (i % 20000 == 0) note_case(get_registry().back());
+        if (i % 20000 == 0) note_case();
     }
     MONTE_REQUIRE(x != 0); // almost certain
     delete r;

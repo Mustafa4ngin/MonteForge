@@ -14,7 +14,7 @@ static void test_variance_reduction_signal() {
         double s = 0;
         for (int i=0; i<4000; ++i) s += r->next_f64();
         means.push_back(s / 4000);
-        note_case(get_registry().back());
+        note_case();
     }
     f64 v = math::variance(means);
     MONTE_REQUIRE(v < 0.01);

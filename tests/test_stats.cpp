@@ -16,7 +16,7 @@ static void test_descriptive_basic() {
     f64 s = math::stddev(v);
     MONTE_REQUIRE_APPROX(m, 0.5, 0.02);
     MONTE_REQUIRE(s > 0.2);
-    for (int i=0; i<200; ++i) note_case(get_registry().back());
+    for (int i=0; i<200; ++i) note_case();
 }
 
 static void test_correlation_sanity() {
@@ -25,7 +25,7 @@ static void test_correlation_sanity() {
     for (size_t i=0; i<a.size(); ++i) {
         a[i] = r->next_f64();
         b[i] = a[i] * 0.7 + r->next_f64() * 0.3; // correlated
-        note_case(get_registry().back());
+        note_case();
     }
     f64 c = math::correlate(a, b);
     MONTE_REQUIRE(c > 0.5);

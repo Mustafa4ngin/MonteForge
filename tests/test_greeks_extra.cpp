@@ -11,7 +11,7 @@ static void test_greeks_shape() {
     rng::Pcg64 r(1);
     auto gr = pricer::greeks_fd(g, r, 1,100,0.05, 2000);
     MONTE_REQUIRE(gr.delta > 0);
-    for (int i=0; i<10; ++i) note_case(get_registry().back());
+    for (int i=0; i<10; ++i) note_case();
 }
 
 void register_greeks_extra() { register_test("greeks/shape", test_greeks_shape); }

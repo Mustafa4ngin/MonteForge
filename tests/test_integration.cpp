@@ -14,7 +14,7 @@ static void test_cross_module_seed_consistency() {
     for (int i=0; i<1024; ++i) {
         va.push_back(a->next_u64());
         vb.push_back(b->next_u64());
-        note_case(get_registry().back());
+        note_case();
     }
     // They must differ in most positions
     int diff = 0;

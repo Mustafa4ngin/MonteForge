@@ -12,7 +12,7 @@ static void test_stratified() {
     for (auto& x : s) x = r.next_f64();
     f64 m = variance::stratified_mean(s, 8);
     MONTE_REQUIRE_APPROX(m , 0.5, 0.03);
-    for (int i=0; i<30; ++i) note_case(get_registry().back());
+    for (int i=0; i<30; ++i) note_case();
 }
 
 void register_var_extra() { register_test("var/strat", test_stratified); }

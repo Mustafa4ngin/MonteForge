@@ -11,7 +11,7 @@ static void test_1M_samples_mean() {
     long N = 1000000;
     for (long i=0; i<N; ++i) {
         s += r->next_f64();
-        if (i % 50000 == 0) note_case(get_registry().back());
+        if (i % 50000 == 0) note_case();
     }
     f64 m = s / N;
     MONTE_REQUIRE_APPROX(m, 0.5, 0.002);
