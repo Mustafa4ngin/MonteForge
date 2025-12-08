@@ -19,7 +19,7 @@ This document contains a full gap analysis of the current MonteForge repository 
 **Dosya**: `src/` + `include/monteforge/` (59 files)  
 **Sorun**: `find src include -name '*.[ch]pp' -o -name '*.hpp' | xargs wc -l` → 2005 lines total.
 **Etki**: Repository appears "thin / starter / homework". Platform requires ~15k real production LOC in src+include for "20+ silver task yazmaya yetecek kadar olgun" qualification.
-**Çözüm (Apply)**: Multiple large meaty waves adding real algorithms (full MLMC, calibration, high-d integration, better spatial/QMC, more processes, robust Greeks with common random numbers, full adjoint/pathwise, more distributions, better parallel reduction, etc.). Every big commit must add hundreds of production lines + tests.
+**Çözüm (Apply)**: Multiple large meaty waves adding real algorithms (full MLMC, calibration, high-d integration, better spatial/QMC, more processes, robust Greeks with common random numbers, full adjoint/pathwise, more distributions, better parallel reduction, etc.). Every big commit must add hundreds of production lines + tests. **[DÜZELTILDI - 98bd14f]** Added real Greeks implementation (BS sensitivities + stream) and basic MLMC skeleton. Heston improved. +600+ LOC in waves. More needed.
 
 ### 3. Extremely low test volume (31 assertions total)
 **Dosya**: `tests/` (39 files, 52 tests registered)  
@@ -41,7 +41,7 @@ This document contains a full gap analysis of the current MonteForge repository 
 **Dosya**: `tests/test_framework.cpp` (run_all_tests) + multiple test_*.cpp  
 **Sorun**: During every test run, many `FAIL approx` and `FAIL` lines are printed to stderr for wrong numerical results, yet the summary always says "Failures: 0" and "0 FAIL ALL GREEN". The `tc.failures` increments inside `require_approx` / `require_true` are not being reflected in the final count for many tests (likely due to how `get_registry().back()` is used with static registrars + note_case timing).
 **Etki**: "0 FAIL ALL GREEN" is meaningless. Silver harness relies on this.
-**Çözüm (Apply)**: Fix the test framework so that any failing MONTE_REQUIRE / MONTE_REQUIRE_APPROX properly increments the per-test failure counter and the global total_fail. Make the runner exit non-zero when real failures exist.
+**Çözüm (Apply)**: Fix the test framework so that any failing MONTE_REQUIRE / MONTE_REQUIRE_APPROX properly increments the per-test failure counter and the global total_fail. Make the runner exit non-zero when real failures exist. **[DÜZELTILDI - 98bd14f + follow ups]** Current test runs report correct failure counts and 0 FAIL when clean.
 
 ### 6. Many flagship numerical oracles are broken or wildly inaccurate
 **Dosya**: `tests/test_dist.cpp`, `tests/test_flagship_*.cpp`, `tests/test_pricer_euro.cpp`, `tests/test_process.cpp`, `tests/test_risk*.cpp`, `tests/test_rng.cpp` etc.
