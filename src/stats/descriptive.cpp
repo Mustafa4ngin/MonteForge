@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <vector>
+#include <random>
 
 namespace monteforge {
 namespace stats {
@@ -32,5 +33,34 @@ f64 autocorr(const RealVec& x, int lag) {
     return den > 1e-300 ? num / den : 0;
 }
 
+// Bootstrap for CI of mean (real production stat)
+CI bootstrap_mean_ci(const RealVec& x, int B, f64 level) {
+    if (x.empty()) return {0,0,level};
+    std::mt19937_64 gen(42);
+    std::vector<f64> boot_means(B);
+    for (int b=0; b<B; ++b) {
+        f64 s = 0;
+        for (size_t i=0; i<x.size(); ++i) {
+            size_t idx = gen() % x.size();
+            s += x[idx];
+        }
+        boot_means[b] = s / x.size();
+    }
+    std::sort(boot_means.begin(), boot_means.end());
+    size_t lo = (size_t)((1-level)/2 * B);
+    size_t hi = (size_t)((1+level)/2 * B);
+    return {boot_means[lo], boot_means[hi], level};
+}
+
+// More GOF and stats
+f64 jarque_bera(const RealVec& x) {
+    if (x.size() < 4) return 0;
+    f64 s = math::skewness(x);
+    f64 k = math::kurtosis(x);
+    f64 jb = x.size() / 6.0 * (s*s + k*k / 4.0);
+    return jb;
+}
+
 } // namespace stats
 } // namespace monteforge
+

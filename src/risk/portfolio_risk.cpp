@@ -22,7 +22,7 @@ RiskReport compute_portfolio_risk(
         for (auto& pos : portfolio) {
             auto path = process.simulate(rng, pos.expiry, 8);
             f64 ST = path.s.back();
-            f64 po = pricer::payoff_euro(ST, pos.strike, pos.is_call); // reuse from pricer
+            f64 po = pos.is_call ? std::max(ST - pos.strike, 0.0) : std::max(pos.strike - ST, 0.0); // simple euro payoff
             total += pos.notional * po * std::exp(-0.05 * pos.expiry);
         }
         // simple P&L proxy: change from t=0 value (assume ATM or something)

@@ -52,6 +52,7 @@ std::vector<f64> FD1DSolver::solve() {
     int nt = params_.nt;
     f64 dt = params_.t_max / nt;
     f64 dx = xgrid_[1] - xgrid_[0];
+    f64 dx2 = dx * dx;
 
     std::vector<f64> u(n);
     for (int i=0; i<n; ++i) {
