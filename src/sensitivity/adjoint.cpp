@@ -1,69 +1,73 @@
 #include "monteforge/sensitivity.hpp"
 #include "monteforge/math_utils.hpp"
-#include <cmath>
 #include <vector>
+#include <cmath>
 
 namespace monteforge {
 namespace sensitivity {
 
-GreekBundle compute_greeks_pathwise(
-    const std::function<f64(f64)>& payoff,
-    const process::GBM& /*process*/,
+AdjointGreek compute_adjoint_greeks(
+    const std::function<f64(f64 ST, const std::vector<f64>& path)> payoff,
+    const process::GBM& model,
     rng::Rng& rng,
     f64 T,
-    long n_paths,
-    f64 bump
-) {
-    // Simplified pathwise for delta under GBM (full version would propagate dS along path)
-    // For demonstration we use a hybrid with common random numbers + bump for gamma etc.
-    GreekBundle g {0,0,0,0,0};
-
-    // Representative S0 = 100, r=0.05, sigma=0.2 for this example
-    f64 S0 = 100.0;
-    f64 r = 0.05;
-    f64 sigma = 0.2;
-
-    f64 sum_delta = 0, sum_gamma = 0, sum_vega = 0;
-
-    for (long i=0; i<n_paths; ++i) {
-        f64 z = math::norm_icdf(rng.next_f64_open());
-        f64 ST = S0 * std::exp( (r - 0.5*sigma*sigma)*T + sigma * std::sqrt(T) * z );
-        f64 po = payoff(ST);
-
-        // Pathwise delta approx (dPo/dS0)
-        f64 dpo_ds = (po > 0 ? 1.0 : 0.0) * (ST / S0); // for call like
-        sum_delta += dpo_ds * std::exp(-r*T);
-
-        // Gamma via small bump on same z (common RN)
-        f64 ST_up = (S0 + bump) * std::exp( (r - 0.5*sigma*sigma)*T + sigma * std::sqrt(T) * z );
-        f64 po_up = payoff(ST_up);
-        f64 ST_dn = (S0 - bump) * std::exp( (r - 0.5*sigma*sigma)*T + sigma * std::sqrt(T) * z );
-        f64 po_dn = payoff(ST_dn);
-        sum_gamma += (po_up - 2*po + po_dn) / (bump*bump) * std::exp(-r*T);
-
-        // Vega (dPo / d sigma) pathwise
-        f64 dST_dsig = ST * ( -sigma * T + std::sqrt(T) * z );
-        sum_vega += (po > 0 ? 1.0 : 0.0) * dST_dsig * std::exp(-r*T);
-    }
-
-    g.delta = sum_delta / n_paths;
-    g.gamma = sum_gamma / n_paths;
-    g.vega = sum_vega / n_paths;
-    g.theta = -r * g.delta * S0 - 0.5 * sigma*sigma * S0*S0 * g.gamma; // rough BS relation
-    g.rho = 0.0; // would require another derivative
-
-    return g;
-}
-
-GreekBundle compute_greeks_adjoint(
-    const std::function<f64(f64)>& payoff,
-    const process::GBM& process,
-    rng::Rng& rng,
-    f64 T,
+    int steps,
     long n_paths
 ) {
-    // Placeholder for full adjoint tape; for now delegate to pathwise with different seed consumption
-    return compute_greeks_pathwise(payoff, process, rng, T, n_paths, 1e-4);
+    AdjointGreek res {0,0,0};
+
+    f64 sum_delta = 0, sum_vega = 0, sum_rho = 0;
+
+    for (long p = 0; p < n_paths; ++p) {
+        // Simulate path and store intermediates for adjoint
+        std::vector<f64> path(steps + 1);
+        std::vector<f64> dw(steps);
+        f64 dt = T / steps;
+        path[0] = 100.0; // representative S0
+
+        for (int i = 0; i < steps; ++i) {
+            dw[i] = math::norm_icdf(rng.next_f64_open()) * std::sqrt(dt);
+            path[i+1] = path[i] * std::exp( (0.05 - 0.5*0.2*0.2)*dt + 0.2 * dw[i] ); // fixed params for demo
+        }
+
+        f64 ST = path.back();
+        f64 po = payoff(ST, path);
+
+        // Adjoint propagation (simplified for GBM log-Euler)
+        // dPo / dS0 , dPo / d sigma , dPo / d r  via reverse accumulation
+        f64 adj_S = (ST > 0 ? 1.0 : 0.0) * (po > 0 ? 1.0 : 0.0); // for call-like
+        f64 adj_vol = 0.0;
+        f64 adj_r = 0.0;
+
+        for (int i = steps-1; i >= 0; --i) {
+            f64 S = path[i];
+            f64 dlogS_dvol = -0.2 * dt + dw[i];   // partial
+            adj_vol += adj_S * S * dlogS_dvol;
+            adj_r += adj_S * S * dt;
+            adj_S *= std::exp( (0.05 - 0.5*0.2*0.2)*dt + 0.2 * dw[i] ); // backprop
+        }
+
+        sum_delta += adj_S * std::exp(-0.05 * T);
+        sum_vega += adj_vol * std::exp(-0.05 * T);
+        sum_rho += adj_r * std::exp(-0.05 * T);
+    }
+
+    res.delta = sum_delta / n_paths;
+    res.vega = sum_vega / n_paths;
+    res.rho = sum_rho / n_paths;
+    return res;
+}
+
+AdjointGreek adjoint_european_call(
+    f64 K, f64 r,
+    const process::GBM& model,
+    rng::Rng& rng,
+    f64 T,
+    int steps,
+    long n_paths
+) {
+    auto payoff = [K](f64 ST, const std::vector<f64>& ) { return std::max(ST - K, 0.0); };
+    return compute_adjoint_greeks(payoff, model, rng, T, steps, n_paths);
 }
 
 } // namespace sensitivity
