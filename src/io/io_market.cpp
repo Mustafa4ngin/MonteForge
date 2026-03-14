@@ -11,7 +11,9 @@ bool write_market_data(const std::string& path, const std::vector<f64>& times, c
     std::ofstream f(path);
     if (!f) return false;
     f << "time,rate,vol\n";
-    size_t n = std::min({times.size(), rates.size(), vols.size()});
+    size_t n = times.size();
+    if (rates.size() < n) n = rates.size();
+    if (vols.size() < n) n = vols.size();
     for (size_t i=0; i<n; ++i) {
         f << times[i] << "," << rates[i] << "," << vols[i] << "\n";
     }

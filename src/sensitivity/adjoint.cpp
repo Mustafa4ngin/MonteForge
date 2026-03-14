@@ -1,4 +1,4 @@
-#include "monteforge/sensitivity.hpp"
+#include "monteforge/adjoint.hpp"
 #include "monteforge/math_utils.hpp"
 #include <vector>
 #include <cmath>
