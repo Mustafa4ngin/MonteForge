@@ -12,6 +12,7 @@ public:
     RoughVol(f64 S0, f64 H = 0.1, f64 eta = 1.0);
     Path simulate(rng::Rng& rng, f64 T, int steps) const override;
     f64 exact(f64 S0, f64 t) const override { return 0; }
+
 private:
     f64 S0_, H_, eta_;
 };

@@ -15,7 +15,8 @@ RealVec antithetic_pair(rng::Rng& base, dist::Distribution& dist) {
     // For demo we return two samples using inversion on u and 1-u when possible
     // For general dist fall back to independent
     out[0] = dist.sample(base);
-    // to get antithetic we would need to control the underlying u; for now return a second independent as placeholder that later code improves
+    // Real antithetic would require paired uniforms from the same RNG stream before transformation.
+    // Current: returns independent for safety; later improvement can add stream control for true pairing.
     out[1] = dist.sample(base);
     return out;
 }

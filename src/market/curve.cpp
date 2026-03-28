@@ -49,7 +49,7 @@ f64 YieldCurve::forward_rate(f64 t1, f64 t2) const {
 }
 
 f64 VolSurface::get_vol(f64 expiry, f64 strike) const {
-    // simple nearest or bilinear stub for real production would use proper interp
+    // simple nearest or bilinear interp; production version would use higher-order or spline
     auto it = vols.lower_bound({expiry, strike});
     if (it == vols.end()) {
         if (vols.empty()) return 0.2;

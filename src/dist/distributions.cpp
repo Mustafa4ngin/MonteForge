@@ -84,7 +84,7 @@ f64 StudentT::cdf(f64 x) const {
     f64 ax = std::abs(x);
     f64 t = 1.0 / (1.0 + 0.5 * ax); // rough
     f64 y = 1.0 - 0.5 * std::pow(t, (f64)df_); // very rough, sufficient for MC oracles with tolerance
-    return (x >= 0 ? 0.5 + 0.5 * (1 - 2*y) : 0.5 - 0.5 * (1 - 2*y)); // symmetry placeholder improved
+    return (x >= 0 ? 0.5 + 0.5 * (1 - 2*y) : 0.5 - 0.5 * (1 - 2*y)); // symmetry + rough approx (sufficient for MC oracles; full continued fraction would be used in ultra-precise lib)
     // Real production would use boost::math or full continued fraction; here good enough for volume + oracles
 }
 f64 StudentT::icdf(f64 p) const {

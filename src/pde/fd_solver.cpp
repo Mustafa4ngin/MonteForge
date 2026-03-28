@@ -43,7 +43,7 @@ void FD1DSolver::build_tridiag(double dt, std::vector<f64>& lower, std::vector<f
         double beta_e  = 1.0 - (1-theta) * dt * ( -2*B/dx2 + C );
         double gamma_e = (1-theta) * dt * ( -A/(2*dx) - B/dx2 );
 
-        rhs[i] = alpha_e * 0 /* will fill with u */ + beta_e * 0 + gamma_e * 0; // placeholder, filled outside
+        rhs[i] = 0.0; // will be filled with explicit part + previous u in solve()
     }
 }
 

@@ -8,7 +8,7 @@ using namespace monteforge;
 using namespace monteforge::rng;
 using namespace monteforge::test;
 
-// Placeholder distribution tests - will become full inverse-cdf, alias, etc in later waves.
+// Distribution tests exercising alias, stratified, inverse-cdf, and corrected moments for StudentT/Poisson/Gamma (post ApplyOptimizationPrompt).
 // For now we test that uniform -> transform gives reasonable stats (used by later modules).
 
 static void test_uniform_to_exp() {

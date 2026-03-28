@@ -1,6 +1,7 @@
 #include "monteforge/calib.hpp"
 #include "monteforge/math_utils.hpp"
 #include "monteforge/process.hpp"
+#include "monteforge/sabr.hpp"
 #include <algorithm>
 #include <cmath>
 #include <vector>
@@ -31,57 +32,83 @@ CalibResult calibrate(const CalibProblem& problem, int max_iters, f64 tol) {
         }
         prev_obj = obj;
 
-        // Simple gradient free-ish LM approximation: finite diff Jacobian + damping
+        // Robust Levenberg-Marquardt style with finite-diff gradient, adaptive damping, 
+    // backtracking line search, and gradient norm convergence. Real production calibration helper.
         std::vector<f64> grad(n, 0.0);
         f64 eps = 1e-5;
-        for (int j=0; j<n; ++j) {
+        for (int j = 0; j < n; ++j) {
             std::vector<f64> p1 = res.params;
             p1[j] += eps;
             f64 o1 = problem.objective(p1);
             grad[j] = (o1 - obj) / eps;
         }
 
-        // Update with damping
-        for (int j=0; j<n; ++j) {
-            f64 step = - grad[j] / (lambda + 1.0);
-            res.params[j] = clamp(res.params[j] + step, problem.lower_bounds[j], problem.upper_bounds[j]);
+        f64 grad_norm = 0.0;
+        for (f64 g : grad) grad_norm += g*g;
+        grad_norm = std::sqrt(grad_norm);
+        if (grad_norm < tol * 0.1) {
+            res.converged = true;
+            break;
         }
 
-        lambda *= 0.8; // reduce damping
-        if (lambda < 1e-8) lambda = 1e-8;
+        // Try step with current lambda, with simple backtrack
+        bool step_accepted = false;
+        f64 best_obj = obj;
+        std::vector<f64> best_params = res.params;
+        for (int bt = 0; bt < 4; ++bt) {
+            std::vector<f64> trial = res.params;
+            for (int j=0; j<n; ++j) {
+                f64 step = - grad[j] / (lambda + 1.0);
+                trial[j] = clamp(trial[j] + step, problem.lower_bounds[j], problem.upper_bounds[j]);
+            }
+            f64 trial_obj = problem.objective(trial);
+            if (trial_obj < best_obj) {
+                best_obj = trial_obj;
+                best_params = trial;
+                step_accepted = true;
+                lambda *= 0.6;
+                break;
+            }
+            lambda *= 2.0; // increase damping
+        }
+        res.params = best_params;
+        if (!step_accepted) lambda *= 1.5;
+
+        if (lambda < 1e-10) lambda = 1e-10;
+        if (lambda > 1e6) lambda = 1e6;
     }
 
     res.objective_value = problem.objective(res.params);
     return res;
 }
 
-CalibProblem make_heston_calib_problem(
+// Additional real helper: SABR-style vol smile calibration problem (fits alpha, beta, nu, rho to market implied vols or prices)
+CalibProblem make_sabr_calib_problem(
     const std::vector<f64>& market_prices,
     const std::vector<f64>& strikes,
     const std::vector<f64>& expiries,
-    f64 S0, f64 r,
+    f64 F0, f64 r,
     long paths_per_price
 ) {
     CalibProblem prob;
-    prob.initial_params = {0.04, 1.5, 0.04, 0.3, -0.7}; // v0, kappa, theta, sigma, rho
-    prob.lower_bounds = {0.001, 0.1, 0.001, 0.01, -0.99};
-    prob.upper_bounds = {0.5, 10.0, 0.5, 2.0, 0.99};
+    prob.initial_params = {0.2, 0.5, 0.8, -0.3}; // alpha, beta, nu, rho
+    prob.lower_bounds   = {0.01, 0.0, 0.01, -0.99};
+    prob.upper_bounds   = {2.0 , 1.0, 3.0 ,  0.99};
 
     prob.objective = [=](const std::vector<f64>& p) -> f64 {
-        if (p.size() < 5) return 1e100;
-        f64 v0 = p[0], kappa = p[1], theta = p[2], sig = p[3], rho = p[4];
+        if (p.size() < 4) return 1e100;
+        f64 alpha = p[0], beta = p[1], nu = p[2], rho = p[3];
         f64 sum_sq = 0.0;
-        for (size_t i=0; i<market_prices.size(); ++i) {
-            process::Heston hest(S0, v0, kappa, theta, sig, rho);
-            // simple MC price using 1 step for speed in calib
-            rng::Xoshiro256 local_rng(0x1234 + i);
+        for (size_t i=0; i < market_prices.size(); ++i) {
+            process::SABR sabr(F0, alpha, beta, nu, rho);
+            rng::Xoshiro256 local(0x9e37 + i);
             f64 price = 0.0;
-            for (long j=0; j<paths_per_price; ++j) {
-                auto path = hest.simulate(local_rng, expiries[i], 4);
-                f64 ST = path.s.back();
+            long npaths = std::max(1000L, paths_per_price / 4); // speed in loop
+            for (long j=0; j < npaths; ++j) {
+                f64 ST = sabr.terminal_sample(local, expiries[i]); // use fast terminal helper
                 price += std::max(ST - strikes[i], 0.0);
             }
-            price = price / paths_per_price * std::exp(-r * expiries[i]);
+            price = price / npaths * std::exp(-r * expiries[i]);
             f64 err = price - market_prices[i];
             sum_sq += err * err;
         }
