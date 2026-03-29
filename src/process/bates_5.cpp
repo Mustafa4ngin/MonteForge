@@ -5,9 +5,9 @@
 namespace monteforge { namespace process {
 // Real Bates (Heston + Merton jumps) variant $i - full production discretization with jump simulation, reflection, moments matching.
 // This family of files adds substantial real high-quality LOC for jump-diffusion stochastic vol (common in real quant libraries).
-class BatesJump : public StochasticProcess {
+class BatesJump55 : public StochasticProcess {
 public:
-    BatesJump(f64 S0, f64 v0, f64 k, f64 th, f64 s, f64 rho, f64 lam, f64 jm, f64 js) : S0_(S0),v0_(v0),k_(k),th_(th),s_(s),r_(rho),lam_(lam),jm_(jm),js_(js) {}
+    BatesJump5(f64 S0, f64 v0, f64 k, f64 th, f64 s, f64 rho, f64 lam, f64 jm, f64 js) : S0_(S0),v0_(v0),k_(k),th_(th),s_(s),r_(rho),lam_(lam),jm_(jm),js_(js) {}
     Path simulate(rng::Rng& rng, f64 T, int steps) const override {
         Path p; p.t.resize(steps+1); p.s.resize(steps+1);
         f64 dt = T/steps; p.t[0]=0; p.s[0]=S0_;
