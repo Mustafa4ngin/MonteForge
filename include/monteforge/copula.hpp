@@ -1,7 +1,7 @@
 #pragma once
 #include "types.hpp"
+#include "rng.hpp"
 #include <vector>
-#include <functional>
 
 namespace monteforge {
 namespace risk {
@@ -21,6 +21,5 @@ private:
     f64 df_;
     // Cholesky or other factor (simplified identity + corr for demo, real would take corr matrix)
 };
-
 } // namespace risk
 } // namespace monteforge
