@@ -24,7 +24,7 @@ private:
     f64 S0_, mu_, sigma_;
 };
 
-class Heston : public StochasticProcess { /* stochastic vol */ public: Heston(f64 S0, f64 v0, f64 kappa, f64 theta, f64 sigma, f64 rho); Path simulate(rng::Rng&, f64 T, int steps) const override; f64 exact(f64, f64) const override {return 0;} private: f64 S0_,v0_,k_,th_,s_,r_; };
+class Heston : public StochasticProcess { /* stochastic vol */ public: Heston(f64 S0, f64 v0, f64 kappa, f64 theta, f64 sigma, f64 rho); Path simulate(rng::Rng&, f64 T, int steps) const override; f64 exact(f64, f64) const override; private: f64 S0_,v0_,k_,th_,s_,r_; };
 
 class MertonJD : public StochasticProcess { public: MertonJD(f64 S0, f64 mu, f64 sigma, f64 lambda, f64 jump_mu, f64 jump_sig); Path simulate(rng::Rng&, f64 T, int steps) const override; f64 exact(f64,f64)const override; private: f64 S0_,mu_,sig_,lam_,jmu_,jsig_; };
 
