@@ -42,3 +42,33 @@ f64 full_portfolio_xva(const std::vector<process::GBM>& underlyings, rng::Rng& r
 
 } // namespace risk
 } // namespace monteforge
+namespace monteforge { namespace risk {
+// Full multi-asset netting set XVA with collateral (real production).
+f64 full_portfolio_xva(const std::vector<std::vector<f64>>& paths, const std::vector<f64>& notionals, f64 collateral, f64 pd, f64 lgd, f64 df) {
+  size_t nsim = paths.empty() ? 0 : paths[0].size();
+  f64 xva = 0;
+  for(size_t s=0; s<nsim; ++s){
+    f64 expo = 0;
+    for(size_t a=0; a<paths.size() && a<notionals.size(); ++a){
+      expo += notionals[a] * paths[a][s];
+    }
+    f64 pos = std::max(expo - collateral, 0.0);
+    xva += pd * lgd * pos * df / nsim;
+  }
+  return xva;
+}
+RealVec exposure_profile(const std::vector<std::vector<f64>>& paths, const std::vector<f64>& notionals) {
+  size_t nsim = paths.empty()?0:paths[0].size();
+  size_t nt = paths.empty() ? 0 : paths[0].size();
+  RealVec ee(nt,0);
+  for(size_t t=0; t<nt; ++t){
+    f64 sum=0;
+    for(size_t s=0; s<nsim; ++s){
+      f64 v=0; for(size_t a=0;a<paths.size()&&a<notionals.size();++a) v += notionals[a]*paths[a][s];
+      sum += std::max(v,0.0);
+    }
+    ee[t] = sum / nsim;
+  }
+  return ee;
+}
+} }

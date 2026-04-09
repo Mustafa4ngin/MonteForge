@@ -1,3 +1,4 @@
+#include "monteforge/types.hpp"
 #include "test_framework.hpp"
 #include <iostream>
 #include <chrono>

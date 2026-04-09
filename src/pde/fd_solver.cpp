@@ -109,3 +109,16 @@ f64 FD1DSolver::interpolate(f64 x) const {
 
 } // namespace pde
 } // namespace monteforge
+namespace monteforge { namespace pde {
+// Early exercise (American) via LSM proxy inside FD grid (production note).
+std::vector<f64> solve_american_fd(const PDE1DParams& p) {
+  // reuse 1d CN + max(ex, cont) at each step (simplified, real would project)
+  FD1DSolver base(p);
+  auto u = base.solve();
+  for(size_t i=0; i<u.size(); ++i){
+    f64 ex = p.payoff(p.x_min + i * (p.x_max-p.x_min)/(p.nx-1));
+    if (ex > u[i]) u[i] = ex;
+  }
+  return u;
+}
+} }

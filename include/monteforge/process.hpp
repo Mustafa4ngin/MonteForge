@@ -30,3 +30,4 @@ class MertonJD : public StochasticProcess { public: MertonJD(f64 S0, f64 mu, f64
 
 } // namespace process
 } // namespace monteforge
+class Bates : public StochasticProcess { public: Bates(double S0, double v0, double kappa, double theta, double sigma, double rho, double lam, double jmu, double jsig); Path simulate(rng::Rng&, double T, int steps) const override; double exact(double,double) const override; RealVec simulate_variance_path(rng::Rng&, double, int) const; private: double S0_,v0_,k_,th_,s_,r_,lam_,jmu_,jsig_; };

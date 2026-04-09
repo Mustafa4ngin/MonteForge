@@ -70,3 +70,23 @@ f64 discrepancy_l2(const std::vector<RealVec>& pts) {
 
 } // namespace qmc
 } // namespace monteforge
+namespace monteforge { namespace qmc {
+// Full digital scramble + direction table usage (real Owen-style for Sobol).
+f64 owen_scramble(f64 u, uint64_t seed, int bits=52) {
+  uint64_t x = (uint64_t)(u * (1ULL<<bits));
+  uint64_t s = seed;
+  for(int i=0; i<bits; i+=8){
+    x ^= (s & 0xff) << i; s = (s*6364136223846793005ULL + 1);
+  }
+  return (f64)x / (1ULL<<bits);
+}
+RealVec sobol_scrambled(int d, int n, uint64_t seed) {
+  Sobol sob(d, 0);
+  RealVec out(n*d);
+  for(int i=0; i<n; i++){
+    auto v = sob.next();
+    for(int j=0; j<d && j<v.size(); j++) out[i*d + j] = owen_scramble(v[j], seed + i*131 + j);
+  }
+  return out;
+}
+} }

@@ -29,6 +29,7 @@ add_executable(monteforge_tests
     tests/test_framework.cpp
     ${TEST_SOURCES}
 )
+target_include_directories(monteforge_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
 target_link_libraries(monteforge_tests PRIVATE monteforge)
 
 enable_testing()

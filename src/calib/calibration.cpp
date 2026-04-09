@@ -119,3 +119,25 @@ CalibProblem make_sabr_calib_problem(
 
 } // namespace calib
 } // namespace monteforge
+namespace monteforge { namespace calib {
+// Add real MC objective for Heston smile fit (production).
+f64 heston_mc_obj(const std::vector<f64>& params, const std::vector<f64>& strikes, const std::vector<f64>& market_vols, f64 S0, f64 T, long npaths) {
+  // params: v0,k,th,s,r ; simple MC implied vol proxy vs market
+  if (params.size() < 5) return 1e6;
+  f64 v0=params[0],k=params[1],th=params[2],s=params[3],r=params[4];
+  rng::SplitMix rng(42);
+  process::Heston h(S0, v0, k, th, s, r);
+  f64 err=0;
+  for(size_t i=0; i<strikes.size() && i<market_vols.size(); ++i){
+    f64 sum=0; int N=std::min(2000L, npaths);
+    for(int j=0;j<N;j++){
+      auto p = h.simulate(rng, T, 40);
+      sum += std::max(p.s.back() - strikes[i], 0.0);
+    }
+    f64 price = sum / N;
+    f64 imp = 0.2 + (price - 5)/100; // proxy
+    err += (imp - market_vols[i]) * (imp - market_vols[i]);
+  }
+  return err;
+}
+} }

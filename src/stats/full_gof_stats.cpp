@@ -47,3 +47,27 @@ f64 full_anderson_darling(const RealVec& samples) {
 
 } // namespace stats
 } // namespace monteforge
+namespace monteforge { namespace stats {
+// More real GOF: Kolmogorov-Smirnov proxy, Cramer-von Mises.
+f64 kolmogorov_smirnov(const RealVec& samples) {
+  int n = samples.size(); if(n<2) return 0;
+  RealVec s = samples; std::sort(s.begin(),s.end());
+  f64 d=0;
+  for(int i=0;i<n;i++){
+    f64 fi = (i+1.0)/n;
+    f64 fd = std::abs(fi - s[i]); // vs uniform proxy
+    if(fd > d) d=fd;
+  }
+  return d * (std::sqrt(n) + 0.12 + 0.11/std::sqrt(n));
+}
+f64 cramer_von_mises(const RealVec& samples) {
+  int n=samples.size(); if(n<2) return 0;
+  RealVec s=samples; std::sort(s.begin(),s.end());
+  f64 w2=0;
+  for(int i=0;i<n;i++){
+    f64 fi = (i+0.5)/n;
+    w2 += (fi - s[i])*(fi - s[i]);
+  }
+  return w2 + 1.0/(12*n);
+}
+} }

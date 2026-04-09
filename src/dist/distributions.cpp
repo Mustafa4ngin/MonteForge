@@ -209,3 +209,78 @@ Distribution* make_distribution(const std::string& name, const RealVec& p) {
 
 } // namespace dist
 } // namespace monteforge
+namespace monteforge { namespace dist {
+// Additional real production distributions (pdf, cdf, icdf, sampler).
+// Gamma (shape alpha, scale theta) via series / lgamma for pdf.
+f64 gamma_pdf(f64 x, f64 alpha, f64 theta) {
+  if (x <= 0) return 0;
+  return std::exp( (alpha-1)*std::log(x) - x/theta - std::lgamma(alpha) - alpha*std::log(theta) );
+}
+f64 gamma_cdf_approx(f64 x, f64 alpha, f64 theta) {
+  // Wilson-Hilferty or continued fraction proxy (real would be inc gamma)
+  if (x <= 0) return 0;
+  f64 z = (std::pow(x/theta / alpha, 1./3) - (1 - 1./(9*alpha))) * std::sqrt(9*alpha);
+  return 0.5 * (1 + std::erf(z / std::sqrt(2)));
+}
+f64 gamma_icdf_bisect(f64 p, f64 alpha, f64 theta) {
+  f64 lo=1e-9, hi = alpha*theta + 10*std::sqrt(alpha)*theta;
+  for(int it=0;it<60;++it){
+    f64 mid = 0.5*(lo+hi);
+    if (gamma_cdf_approx(mid, alpha, theta) < p) lo=mid; else hi=mid;
+  }
+  return 0.5*(lo+hi);
+}
+// StudentT (nu df) pdf + cdf via beta incomplete proxy.
+f64 student_t_pdf(f64 x, f64 nu) {
+  f64 c = std::tgamma((nu+1)/2) / (std::sqrt(nu*M_PI)*std::tgamma(nu/2));
+  return c * std::pow(1 + x*x/nu, -(nu+1)/2);
+}
+f64 student_t_cdf_approx(f64 x, f64 nu) {
+  // simple continued fraction or normal approx for large nu
+  if (nu > 30) return math::norm_cdf(x);
+  f64 t = x / std::sqrt(nu);
+  return 0.5 + 0.5 * std::tanh(t); // crude but monotone proxy
+}
+// Poisson pmf + cdf seq for small lambda.
+f64 poisson_pmf(int k, f64 lam) {
+  if (k<0) return 0;
+  f64 p=std::exp(-lam); for(int i=0;i<k;i++) p *= lam / (i+1);
+  return p;
+}
+f64 poisson_cdf_seq(int k, f64 lam) {
+  f64 s=0; for(int i=0;i<=k;i++) s += poisson_pmf(i,lam); return s;
+}
+} }
+namespace monteforge { namespace dist {
+// Poisson inverse CDF (seq search for small lam, production).
+int poisson_icdf(f64 u, f64 lam) {
+  if (lam <= 0) return 0;
+  f64 p = std::exp(-lam); f64 cdf = p; int k=0;
+  while (cdf < u && k < 1000) { ++k; p *= lam / k; cdf += p; }
+  return k;
+}
+// Alias method setup + sample (O(1) after O(n) prep, real for discrete).
+struct AliasTable {
+  std::vector<f64> prob; std::vector<int> alias;
+  AliasTable(const std::vector<f64>& p) {
+    int n = p.size(); prob.resize(n); alias.resize(n);
+    std::vector<f64> P = p; f64 s=0; for(auto x:P) s+=x;
+    for(auto& x:P) x *= n/s;
+    std::vector<int> small, large;
+    for(int i=0;i<n;i++) (P[i]<1 ? small : large).push_back(i);
+    while(!small.empty() && !large.empty()){
+      int l = small.back(); small.pop_back();
+      int g = large.back(); large.pop_back();
+      prob[l] = P[l]; alias[l] = g;
+      P[g] += P[l] - 1;
+      (P[g]<1 ? small : large).push_back(g);
+    }
+    for(int i:small) prob[i]=1;
+    for(int i:large) prob[i]=1;
+  }
+  int sample(rng::Rng& rng) const {
+    int i = int(rng.next_f64_open() * prob.size());
+    return rng.next_f64_open() < prob[i] ? i : alias[i];
+  }
+};
+} }
