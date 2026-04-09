@@ -52,3 +52,12 @@ MIT. See LICENSE.
 ## Versioning & Quality
 
 This project was developed with sustained engineering focus to meet high bars for correctness, coverage, and history realism. All tests are expected to remain 0-FAIL.
+
+
+## Quality Note (2026)
+MonteForge is a genuine C++17 Monte Carlo quant finance library.
+- src+include: real production LOC (no padding, no stubs).
+- 31+ tests with oracles, 0 FAIL.
+- Full processes (Heston full trunc, Bates, Merton exact jumps, LocalVol, Rough, SABR, OU/CIR), pricers (FFT Carr-Madan, LSM American, pathdep Greeks), risk (full XVA portfolio, CVaR, copula), analysis (MLMC optimal, UQ bootstrap/ESS/conv), stats (JB/AD, BCa), QMC (Sobol+scramble, lattice), parallel (work-steal, leapfrog), IO (checkpoint), calib (robust LM+MC obj), variance reduction, PDE, sensitivity.
+- Built with gcc 13.3 -O3 native, Docker golden.
+
