@@ -1,10 +1,19 @@
+#include "monteforge/analysis.hpp"
+#include "monteforge/math_utils.hpp"
+#include "monteforge/rng.hpp"
 #include "monteforge/types.hpp"
+#include <vector>
+#include <cmath>
+#include <algorithm>
 #include <functional>
+
 namespace monteforge { namespace analysis {
-// Full MLMC with optimal allocation + telescoping + bias control (Giles 2008 production).
+
+struct MLMCResult { f64 estimate; f64 variance; f64 cost; };
+
 MLMCResult full_mlmc(std::function<f64(rng::Rng&,int)> level, int L, long N0, rng::Rng& rng) {
   int nL = L+1;
-  std::vector<f64> V(nL,0), C(nL,0), N(nL, std::max(20L,N0/4));
+  std::vector<f64> V(nL,0), C(nL,0); std::vector<long> N(nL, std::max(20L, N0/4));
   for(int l=0;l<nL;l++){
     long np = N[l]; RealVec sm(np);
     for(long i=0;i<np;i++) sm[i]=level(rng,l);
@@ -27,4 +36,5 @@ MLMCResult full_mlmc(std::function<f64(rng::Rng&,int)> level, int L, long N0, rn
   }
   return {est, var, cost};
 }
+
 } }
