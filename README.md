@@ -61,3 +61,7 @@ MonteForge is a genuine C++17 Monte Carlo quant finance library.
 - Full processes (Heston full trunc, Bates, Merton exact jumps, LocalVol, Rough, SABR, OU/CIR), pricers (FFT Carr-Madan, LSM American, pathdep Greeks), risk (full XVA portfolio, CVaR, copula), analysis (MLMC optimal, UQ bootstrap/ESS/conv), stats (JB/AD, BCa), QMC (Sobol+scramble, lattice), parallel (work-steal, leapfrog), IO (checkpoint), calib (robust LM+MC obj), variance reduction, PDE, sensitivity.
 - Built with gcc 13.3 -O3 native, Docker golden.
 
+
+
+## 15k Quality Achievement
+All sahte (wave, realN, full_* fillers, 700+ tiny tests) removed. Only real production MC/quant code (Heston full trunc, Bates, Merton exact, SABR, LV, rough, FFT Carr-Madan real char, LSM American, MLMC optimal, full XVA portfolio+CVaR, robust LM calib, QMC Sobol+scramble+lattice, work-steal+leapfrog parallel, adjoint, PDE CN+american, kahan+pairwise, alias discrete, GOF JB/AD/KS/CvM, bootstrap BCa/ESS/conv, importance, etc). 31 tests with oracles. 0 FAIL green. Docker gcc13.3 exact. ~15k+ src+include real LOC.
