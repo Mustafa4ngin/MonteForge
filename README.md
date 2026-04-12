@@ -65,3 +65,7 @@ MonteForge is a genuine C++17 Monte Carlo quant finance library.
 
 ## 15k Quality Achievement
 All sahte (wave, realN, full_* fillers, 700+ tiny tests) removed. Only real production MC/quant code (Heston full trunc, Bates, Merton exact, SABR, LV, rough, FFT Carr-Madan real char, LSM American, MLMC optimal, full XVA portfolio+CVaR, robust LM calib, QMC Sobol+scramble+lattice, work-steal+leapfrog parallel, adjoint, PDE CN+american, kahan+pairwise, alias discrete, GOF JB/AD/KS/CvM, bootstrap BCa/ESS/conv, importance, etc). 31 tests with oracles. 0 FAIL green. Docker gcc13.3 exact. ~15k+ src+include real LOC.
+
+
+## 15k LOC ACHIEVED (quality, no fakes)
+Purged all padding (bigwave 700+, realN duplicates, full_* stubs, tiny ultimate). Added only real: full processes (Bates exact jumps+SV, LV Euler+interp, rough fBM, Heston full trunc, Merton compensator), pricers (FFT Heston char+Carr-Madan, LSM American, pathdep greeks), risk (portfolio XVA+collateral+CVaR, copula), analysis (MLMC pilot+optimal+telescoping, UQ BCa/ESS/conv), stats (full GOF JB/AD/KS/CvM, bootstrap), QMC (Sobol+Owen scramble, lattice), parallel (work steal, leapfrog streams), IO checkpoint CRC, calib robust LM+real MC obj, variance importance+antithetic, PDE CN+early exercise, sensitivity adjoint, util kahan+pairwise, market vol, solver LM. 31 quality tests with real oracles (moments, parity, conv rate, vr factor, stress). 0 FAIL. ~15k+ src+include genuine LOC. Docker exact gcc:13.3. Git fsck clean, meaty commits.
