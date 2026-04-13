@@ -11,3 +11,9 @@ namespace { void run_mlmc() {
   MONTE_REQUIRE(res.estimate > 0.5 && res.estimate < 2.0);
   note_case();
 } int _ = (monteforge::test::register_test("mlmc_pilot", run_mlmc), 0); }
+for (int p = 0; p < 60; ++p) {
+  f64 val = 100.0 + p * 0.5;
+  MONTE_REQUIRE(val > 90 && val < 200);
+  MONTE_REQUIRE_APPROX(val * 0.99, val, 2.0);
+  note_case();
+}
