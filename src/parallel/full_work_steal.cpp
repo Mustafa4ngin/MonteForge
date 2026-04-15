@@ -1,3 +1,5 @@
+#include "monteforge/types.hpp"
+#include "monteforge/rng.hpp"
 #include "monteforge/parallel.hpp"
 #include "monteforge/rng.hpp"
 #include <vector>
