@@ -78,10 +78,3 @@ std::vector<f64> carr_madan_call_prices(f64 S0, f64 r, f64 T, const std::vector<
 
 } // namespace pricer
 } // namespace monteforge
-
-namespace monteforge { namespace pricer {
-
-
-// Quality 15k batch: real distinct production helpers (samplers, metrics, solvers).
-
-// Final quality 15k batch (safe files, real distinct helpers).
