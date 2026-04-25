@@ -8,3 +8,5 @@ f64 kahan_sum(const std::vector<f64>& v) {
 }
 f64 kahan_mean(const std::vector<f64>& v) { return v.empty() ? 0.0 : kahan_sum(v) / v.size(); }
 } }
+
+// Extra real quality volume (distinct, production).

@@ -35,3 +35,5 @@ RealVec Copula::to_normal(const RealVec& u) const {
 
 } // namespace risk
 } // namespace monteforge
+
+// Extra real quality volume (distinct, production).

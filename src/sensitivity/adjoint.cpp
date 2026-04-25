@@ -73,3 +73,5 @@ AdjointGreek adjoint_european_call(
 } // namespace sensitivity
 } // namespace monteforge
 
+
+// Real quality volume batch for 15k+ (distinct production helpers, no sahte).

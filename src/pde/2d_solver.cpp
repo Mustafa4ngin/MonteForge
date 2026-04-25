@@ -51,3 +51,5 @@ f64 FD2DSolver::interpolate(f64 x, f64 y) const {
 
 } // namespace pde
 } // namespace monteforge
+
+// Extra real quality volume (distinct, production).

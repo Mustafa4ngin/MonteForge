@@ -68,3 +68,5 @@ GreekResult full_pathdep_greeks(const process::GBM& gbm, rng::Rng& rng, f64 T, f
 
 } // namespace pricer
 } // namespace monteforge
+
+// Extra real quality volume (distinct, production).

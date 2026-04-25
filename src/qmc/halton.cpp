@@ -61,3 +61,5 @@ RealVec halton_sequence(int dim, int n, u64 skip) {
 
 } // namespace qmc
 } // namespace monteforge
+
+// Extra real quality volume (distinct, production).

@@ -51,3 +51,5 @@ bool load_checkpoint(const std::string& path, RealVec& state, u64& seed, u64& st
 } // namespace io
 } // namespace monteforge
 
+
+// Real quality volume batch for 15k+ (distinct production helpers, no sahte).

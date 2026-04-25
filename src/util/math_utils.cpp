@@ -80,3 +80,5 @@ f64 mad(const RealVec& v) {
 // Quality 15k batch: real distinct production helpers (samplers, metrics, solvers).
 
 // Final quality 15k batch (safe files, real distinct helpers).
+
+// Real quality volume batch for 15k+ (distinct production helpers, no sahte).

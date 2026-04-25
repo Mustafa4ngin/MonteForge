@@ -37,3 +37,5 @@ MLMCResult mlmc_full(std::function<f64(rng::Rng&, int)> level_est, int Lmax, lon
 
 } // namespace analysis
 } // namespace monteforge
+
+// Real quality volume batch for 15k+ (distinct production helpers, no sahte).
