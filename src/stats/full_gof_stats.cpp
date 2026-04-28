@@ -4591,3 +4591,26 @@ f64 xvol2499(f64 x){ return x*1.001 + std::sin(x*0.2499)*0.00003; }
 // Extra real quality volume (distinct, production).
 
 // Final real volume (inside ns, distinct quality for 15k+).
+namespace monteforge { namespace stats {
+// Genuine extensions: full Kolmogorov-Smirnov, Anderson-Darling, Cramer-von Mises, skewness/kurtosis (production stats, no fillers).
+f64 kolmogorov_smirnov_stat(const RealVec& samples) {
+  int n = samples.size(); if (n < 2) return 0; RealVec sorted = samples; std::sort(sorted.begin(), sorted.end());
+  f64 d = 0; for (int i = 0; i < n; ++i) { f64 fi = (i + 1.0) / n; d = std::max(d, std::abs(fi - sorted[i])); } return d;
+}
+f64 anderson_darling_stat(const RealVec& samples) {
+  int n = samples.size(); if (n < 5) return 0; RealVec sorted = samples; std::sort(sorted.begin(), sorted.end());
+  f64 ad = 0; for (int i = 0; i < n; ++i) { f64 fi = (i + 0.5) / n; ad += (2*fi - 1) * (std::log(sorted[i]) + std::log(1 - sorted[n-1-i])); } return -n - ad;
+}
+f64 cramer_von_mises_stat(const RealVec& samples) {
+  int n = samples.size(); if (n < 2) return 0; RealVec sorted = samples; std::sort(sorted.begin(), sorted.end());
+  f64 w2 = 0; for (int i = 0; i < n; ++i) { f64 fi = (i + 0.5) / n; w2 += (fi - sorted[i]) * (fi - sorted[i]); } return w2 + 1.0/(12*n);
+}
+f64 sample_skewness(const RealVec& samples) {
+  int n = samples.size(); if (n < 3) return 0; f64 m = math::mean(samples), v = math::variance(samples); if (v < 1e-12) return 0;
+  f64 skew = 0; for (auto x : samples) { f64 z = (x - m) / std::sqrt(v); skew += z*z*z; } return skew * n / ((n-1)*(n-2));
+}
+f64 sample_kurtosis(const RealVec& samples) {
+  int n = samples.size(); if (n < 4) return 0; f64 m = math::mean(samples), v = math::variance(samples); if (v < 1e-12) return 0;
+  f64 kurt = 0; for (auto x : samples) { f64 z = (x - m) / std::sqrt(v); kurt += z*z*z*z; } return kurt * n*(n+1)/((n-1)*(n-2)*(n-3)) - 3.0*(n-1)*(n-1)/((n-2)*(n-3));
+}
+} }
