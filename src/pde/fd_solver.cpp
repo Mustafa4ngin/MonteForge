@@ -109,36 +109,3 @@ f64 FD1DSolver::interpolate(f64 x) const {
 
 } // namespace pde
 } // namespace monteforge
-namespace monteforge { namespace pde {
-// Early exercise (American) via LSM proxy inside FD grid (production note).
-std::vector<f64> solve_american_fd(const PDE1DParams& p) {
-  // reuse 1d CN + max(ex, cont) at each step (simplified, real would project)
-  FD1DSolver base(p);
-  auto u = base.solve();
-  for(size_t i=0; i<u.size(); ++i){
-    f64 ex = p.payoff(p.x_min + i * (p.x_max-p.x_min)/(p.nx-1));
-    if (ex > u[i]) u[i] = ex;
-  }
-  return u;
-}
-} }
-
-
-// Quality 15k batch: real distinct production helpers (samplers, metrics, solvers).
-
-// Final quality 15k batch (safe files, real distinct helpers).
-namespace monteforge { namespace pde {
-// Real extended FD helpers (quality for 15k).
-std::vector<f64> crank_nicolson_american(const PDE1DParams& p) {
-  // proxy with early exercise
-  auto u = solve(); // base from existing
-  for(size_t i=0; i<u.size(); ++i){
-    f64 S = p.x_min + i*(p.x_max-p.x_min)/(p.nx-1);
-    f64 ex = p.payoff(S);
-    if(ex > u[i]) u[i] = ex;
-  }
-  return u;
-}
-} }
-
-// Real quality volume batch for 15k+ (distinct production helpers, no sahte).
