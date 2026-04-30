@@ -1,3 +1,4 @@
+#include "monteforge/types.hpp"
 namespace monteforge { namespace risk {
 // Genuine production extensions: PFE, expected exposure, full CVA/DVA with collateral, FVA proxy (real risk code).
 f64 potential_future_exposure(const RealVec& exposures, f64 alpha) {

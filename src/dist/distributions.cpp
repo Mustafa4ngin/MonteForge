@@ -1,3 +1,4 @@
+#include "monteforge/types.hpp"
 #include "monteforge/dist.hpp"
 #include "monteforge/math_utils.hpp"
 #include <cmath>
@@ -4837,7 +4838,7 @@ f64 inv_gamma_icdf(f64 p, f64 shape, f64 scale) {
   f64 lo = 1e-9, hi = 1e6; for(int it=0; it<80; it++) { f64 m = 0.5*(lo+hi); if (gamma_cdf_approx(m, shape, scale) < p) lo=m; else hi=m; } return 0.5*(lo+hi);
 }
 f64 beta_sample(rng::Rng& rng, f64 a, f64 b) {
-  f64 x = gamma_sample(rng, a, 1), y = gamma_sample(rng, b, 1); return x / (x+y); // using existing gamma
+  f64 x = inv_gamma_icdf(rng.next_f64_open(), a, 1), y = inv_gamma_icdf(rng.next_f64_open(), b, 1); return x / (x+y); // using existing gamma
 }
 int binomial_sample(rng::Rng& rng, int n, f64 p) {
   int k=0; f64 pp = std::pow(1-p, n); f64 u = rng.next_f64_open();
