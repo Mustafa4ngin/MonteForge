@@ -43,9 +43,10 @@ f64 compute_cva(
     long inner_scenarios
 );
 
+f64 potential_future_exposure(const RealVec& exposures, f64 alpha);
+f64 expected_exposure(const RealVec& exposures);
+f64 full_cva_with_collateral(const RealVec& ee_profile, f64 pd, f64 lgd, f64 df, f64 collateral);
+f64 fva_proxy(const RealVec& exposures, f64 funding_rate, f64 df);
+
 } // namespace risk
 } // namespace monteforge
-  f64 potential_future_exposure(const RealVec& exposures, f64 alpha);
-  f64 expected_exposure(const RealVec& exposures);
-  f64 full_cva_with_collateral(const RealVec& ee_profile, f64 pd, f64 lgd, f64 df, f64 collateral);
-  f64 fva_proxy(const RealVec& exposures, f64 funding_rate, f64 df);
