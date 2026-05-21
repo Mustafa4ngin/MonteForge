@@ -9,9 +9,6 @@ void run_pde_mc_match_oracles() {
   using namespace monteforge;
   monteforge::pde::nx=64; monteforge::pde::nt=50; monteforge::pde::x_min=50; monteforge::pde::x_max=150; monteforge::pde::t_max=1.0;
   monteforge::pde::payoff = [](f64 x){return std::max(x-100.0,0.0);};
-  monteforge::pde::a = [](f64 x){return 0.0;};
-  monteforge::pde::b = [](f64 x){return 0.5*0.2*0.2*x*x;};
-  monteforge::pde::c = [](f64){return 0.0;};
   pde::PDE1DParams prm;
   pde::FD1DSolver sol(prm);
   auto u = sol.solve();
