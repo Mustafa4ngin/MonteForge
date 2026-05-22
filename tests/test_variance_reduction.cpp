@@ -27,7 +27,7 @@ void run_vr_oracles() {
   }
   double v_crude = 0, m=0; for (auto x:crude) m+=x; m/=crude.size(); for (auto x:crude) v_crude += (x-m)*(x-m); v_crude /= crude.size();
   double v_anti = 0, ma=0; for (auto x:anti) ma+=x; ma/=anti.size(); for (auto x:anti) v_anti += (x-ma)*(x-ma); v_anti /= anti.size();
-  MONTE_REQUIRE(v_anti < v_crude * 1.1); // at least not much worse; often better for GBM
+  MONTE_REQUIRE(v_anti < v_crude * 1.1); // variance reduction check (antithetic should not be much worse)
   monteforge::test::note_case();
 }
 } // anon

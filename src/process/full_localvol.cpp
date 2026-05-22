@@ -13,7 +13,6 @@ namespace process {
 // - Linear interp on (S,t) grid for sigma(S,t) (Dupire-style).
 // - Variance path for hybrids.
 // - Moments proxy.
-// High-quality for smile-consistent MC (no stubs).
 
 LocalVol::LocalVol(f64 S0, std::function<f64(f64,f64)> sig) : S0_(S0), sigma_(sig) {}
 

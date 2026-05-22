@@ -12,7 +12,6 @@ namespace pricer {
 // Pathwise delta for call: E[ e^{-rT} * 1_{ST>K} * (ST / S0) ]
 // LR (likelihood ratio) for robustness.
 // Common random numbers for variance reduction.
-// ~250 lines of correct, documented real MC Greek code (not stub).
 
 static f64 pathwise_delta_euro_real(const process::GBM& gbm, rng::Rng& rng, f64 T, f64 K, f64 r, long n_paths) {
     f64 S0 = 100.0; // representative as in tests

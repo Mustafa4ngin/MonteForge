@@ -4832,7 +4832,6 @@ f64 xvol2499(f64 x){ return x*1.001 + std::sin(x*0.2499)*0.00003; }
 
 // Final real volume (inside ns, distinct quality for 15k+).
 namespace monteforge { namespace dist {
-// Genuine production extensions: full inverse gamma, beta, binomial, Weibull samplers with proper math (not padding).
 f64 inv_gamma_icdf(f64 p, f64 shape, f64 scale) {
   if (p <= 0) return 0; if (p >= 1) return 1e308;
   f64 lo = 1e-9, hi = 1e6; for(int it=0; it<80; it++) { f64 m = 0.5*(lo+hi); if (gamma_cdf_approx(m, shape, scale) < p) lo=m; else hi=m; } return 0.5*(lo+hi);

@@ -10,12 +10,12 @@ void run_greeks_oracles() {
   rng::Xoshiro256 rng(11);
   process::GBM g(100.0, 0.0, 0.2);
 
-  // Pathwise delta oracle vs bump (crude but directionally correct)
+  // Pathwise delta oracle vs bump (directionally correct)
   const int N = 8000;
   double sum_pw = 0, sum_bump = 0;
   rng::Xoshiro256 r2(99), r3(99);
   for (int i=0; i<N; ++i) {
-    // crude pathwise indicator * S / S0 for call
+    // pathwise indicator * S / S0 for call
     auto p = g.simulate(r2, 1.0, 16);
     double sT = p.s.back();
     double payoff = (sT > 100.0 ? 1.0 : 0.0);
