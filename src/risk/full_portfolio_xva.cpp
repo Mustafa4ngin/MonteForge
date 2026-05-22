@@ -1,7 +1,6 @@
 #include <algorithm>
 #include "monteforge/types.hpp"
 namespace monteforge { namespace risk {
-// Genuine production extensions: PFE, expected exposure, full CVA/DVA with collateral, FVA proxy (real risk code).
 f64 potential_future_exposure(const RealVec& exposures, f64 alpha) {
   if (exposures.empty()) return 0; RealVec sorted = exposures; std::sort(sorted.begin(), sorted.end());
   size_t idx = (size_t)((1 - alpha) * sorted.size()); return sorted[std::min(idx, sorted.size()-1)];

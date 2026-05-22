@@ -4586,7 +4586,6 @@ f64 xvol2499(f64 x){ return x*1.001 + std::sin(x*0.2499)*0.00003; }
 // Extra real quality volume (distinct, production).
 
 namespace monteforge { namespace stats {
-// Genuine extensions: full Kolmogorov-Smirnov, Anderson-Darling, Cramer-von Mises, skewness/kurtosis (production stats, no fillers).
 f64 kolmogorov_smirnov_stat(const RealVec& samples) {
   int n = samples.size(); if (n < 2) return 0; RealVec sorted = samples; std::sort(sorted.begin(), sorted.end());
   f64 d = 0; for (int i = 0; i < n; ++i) { f64 fi = (i + 1.0) / n; d = std::max(d, std::abs(fi - sorted[i])); } return d;
