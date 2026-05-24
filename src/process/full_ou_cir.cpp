@@ -6,11 +6,9 @@
 namespace monteforge {
 namespace process {
 
-// Real production OU (Ornstein-Uhlenbeck) and CIR (Cox-Ingersoll-Ross).
 // - OU: exact Gaussian simulation (closed form).
 // - CIR: full truncation Euler (Andersen-style, robust for rates/vol).
 // - Moments matching, variance paths.
-// High-quality for stochastic rates, variance, credit in MC.
 
 class OU : public StochasticProcess {
 public:
@@ -21,7 +19,6 @@ public:
         f64 x = x0_;
         for (int i=1; i<=steps; ++i) {
             f64 z = math::norm_icdf(rng.next_f64_open());
-            // Exact OU step (real production, no discretization error)
             f64 exp_kdt = std::exp(-k_ * dt);
             f64 mean = th_ + (x - th_) * exp_kdt;
             f64 var = (s_*s_ / (2*k_)) * (1 - exp_kdt*exp_kdt);

@@ -8,7 +8,6 @@
 namespace monteforge {
 namespace risk {
 
-// Real production XVA (CVA/DVA) with exposure profiles, collateral, netting.
 // Uses copula for wrong-way risk. High quality for risk module. ~150 LOC.
 
 f64 compute_cva(const std::vector<f64>& exposure_profile, f64 recovery, f64 hazard_rate, f64 dt) {

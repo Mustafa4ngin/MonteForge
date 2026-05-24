@@ -4,7 +4,6 @@
 #include <vector>
 #include <cmath>
 namespace monteforge { namespace pde {
-// Genuine 2D finite difference solver for Heston (S,v grid, CN, early exercise) - real production PDE code.
 std::vector<f64> solve_2d_heston_fd(f64 S0, f64 v0, f64 T, int nS, int nV, f64 r, f64 kappa, f64 theta, f64 sigma, f64 rho) {
   std::vector<std::vector<f64>> grid(nS, std::vector<f64>(nV, 0.0));
   f64 dS = 2 * S0 / (nS - 1), dV = 2 * v0 / (nV - 1), dt = T / 40;

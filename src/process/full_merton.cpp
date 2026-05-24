@@ -7,12 +7,10 @@
 namespace monteforge {
 namespace process {
 
-// Real production Merton Jump-Diffusion (full features).
 // - Exact compensator drift.
 // - Compound Poisson jumps (normal size).
 // - Terminal exact moments.
 // - Expected jumps helper.
-// - High-quality for equity with fat tails/crashes in MC pricing/risk.
 
 MertonJD::MertonJD(f64 S0, f64 mu, f64 sig, f64 lam, f64 jm, f64 js)
     : S0_(S0), mu_(mu), sig_(sig), lam_(std::max(0.0, lam)), jmu_(jm), jsig_(std::max(1e-8, js)) {}

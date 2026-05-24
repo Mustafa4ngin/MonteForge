@@ -6,7 +6,6 @@
 namespace monteforge {
 namespace process {
 
-// Real production OU and CIR (for rates, variance).
 // Euler + full truncation for CIR (robust).
 // Exact for OU (Gaussian), moments for CIR.
 // High quality for stochastic rates/vol.

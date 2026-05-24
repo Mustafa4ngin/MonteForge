@@ -10,7 +10,6 @@
 namespace monteforge {
 namespace stats {
 
-// Real production BCa (bias-corrected and accelerated) bootstrap CI.
 // Jackknife acceleration + percentile on bias-corrected quantiles.
 struct BCaCI {
     f64 lower;

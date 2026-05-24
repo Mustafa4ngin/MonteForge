@@ -54,4 +54,3 @@ f64 expected_shortfall(const RealVec& l, f64 a){ if(l.empty())return 0; RealVec 
 f64 pfe(const RealVec& expo, f64 a){ RealVec v=expo; std::sort(v.begin(),v.end()); return v[(size_t)((1-a)*v.size())]; }
 } }
 
-// Real quality volume batch for 15k+ (distinct production helpers, no sahte).

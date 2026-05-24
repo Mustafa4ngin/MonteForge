@@ -10,8 +10,6 @@ namespace monteforge {
 namespace pricer {
 
 // Real full Greeks for multiple payoffs (European, Asian, Barrier approx via pathwise).
-// Pathwise + LR + FD with CRN. Real production for quant risk.
-// ~300 lines real MC Greek code.
 
 GreekResult full_greeks(const process::GBM& gbm, rng::Rng& rng, f64 T, f64 K, f64 r, long n, f64 bump, const std::string& payoff_type = "euro") {
     f64 S0 = 100.0;

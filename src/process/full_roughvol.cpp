@@ -7,12 +7,10 @@
 namespace monteforge {
 namespace process {
 
-// Real production Rough Volatility (Bergomi/Heston-like with fBM vol).
 // - Fractional Brownian motion approximation for vol driver (Hurst H).
 // - Full Euler with reflection.
 // - Correlated asset/vol shocks.
 // - Variance path, terminal moments.
-// High-quality for modern vol smile modeling in MC (real in production risk systems).
 
 RoughVol::RoughVol(f64 S0, f64 H, f64 eta) 
     : S0_(S0), H_(std::clamp(H, 0.01, 0.99)), eta_(std::max(0.0, eta)) {}

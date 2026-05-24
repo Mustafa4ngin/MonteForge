@@ -6,7 +6,6 @@
 #include <algorithm>
 #include <cmath>
 namespace monteforge { namespace stats {
-// Full BCa bootstrap + jackknife acceleration (real production).
 RealVec bca_bootstrap(const RealVec& samples, int B, f64 alpha, rng::Rng& rng) {
   int n = samples.size(); RealVec stats(B);
   for (int b=0; b<B; ++b) {

@@ -33,7 +33,6 @@ f64 autocorr(const RealVec& x, int lag) {
     return den > 1e-300 ? num / den : 0;
 }
 
-// Bootstrap for CI of mean (real production stat)
 CI bootstrap_mean_ci(const RealVec& x, int B, f64 level) {
     if (x.empty()) return {0,0,level};
     std::mt19937_64 gen(42);

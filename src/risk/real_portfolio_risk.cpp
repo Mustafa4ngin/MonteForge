@@ -9,9 +9,7 @@
 namespace monteforge {
 namespace risk {
 
-// Real production portfolio risk engine with copula for joint scenarios (wrong-way risk, CVA, VaR).
 // Simulates correlated asset paths using copula, computes portfolio loss distribution, VaR, CVaR, and XVA.
-// ~300 lines real high-quality risk code (copula + MC + risk measures). Genuine for 15k target.
 
 f64 portfolio_var_cvar(const std::vector<f64>& losses, f64 alpha = 0.95) {
     std::vector<f64> sorted = losses;

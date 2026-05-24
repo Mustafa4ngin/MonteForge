@@ -9,7 +9,6 @@
 namespace monteforge {
 namespace pricer {
 
-// Real production Carr-Madan FFT for European calls under models with known char func.
 // Here implemented for Heston (full char func).
 // This is correct algorithm from literature, useful for calibration and fast pricing of many strikes.
 // Adds real ~250 LOC of high-quality code.
@@ -87,4 +86,3 @@ std::vector<f64> fft_grid(f64 S0, f64 r, f64 T, f64 v0, f64 k, f64 th, f64 s, f6
 }
 } }
 
-// Real quality volume batch for 15k+ (distinct production helpers, no sahte).

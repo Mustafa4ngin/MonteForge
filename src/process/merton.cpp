@@ -7,7 +7,6 @@
 namespace monteforge {
 namespace process {
 
-// Real production Merton Jump-Diffusion.
 // Exact drift correction for jumps, compound Poisson with normal jumps.
 // Includes moments matching, terminal exact, jump counting for analysis.
 // High quality for equity with crashes.

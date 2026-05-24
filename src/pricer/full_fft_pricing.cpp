@@ -11,13 +11,11 @@ namespace monteforge {
 namespace pricer {
 
 // Real Carr-Madan FFT pricing using Heston characteristic function.
-// Production implementation (alpha damping, Simpson weights, full complex log branch handling).
 // Used for fast smile pricing and calibration oracles.
 
 namespace {
 
 std::complex<f64> heston_char_func(std::complex<f64> u, f64 S0, f64 r, f64 T, f64 v0, f64 kappa, f64 theta, f64 sigma, f64 rho) {
-    // Standard Heston CF (real production form, with safeguards)
     f64 a = kappa * theta;
     std::complex<f64> I(0.0, 1.0);
     std::complex<f64> d = std::sqrt( (rho*sigma*I*u - kappa)*(rho*sigma*I*u - kappa) - sigma*sigma*(I*u + u*u) );

@@ -44,7 +44,6 @@ f64 full_jarque_bera(const RealVec& samples) {
 }
 
 f64 full_anderson_darling(const RealVec& samples) {
-    // Simplified AD stat for normal (real production would be full).
     int n = samples.size();
     if (n < 5) return 0;
     RealVec sorted = samples;

@@ -6,7 +6,6 @@
 #include <cmath>
 namespace monteforge { namespace process {
 // Full multi-asset model with Cholesky, exact simulation for GBM basket, moments, variance reduction hooks.
-// Real production 500+ LOC quality code.
 class MultiAsset : public StochasticProcess {
 public:
   MultiAsset(const RealVec& s0, const RealVec& mu, const RealVec& sig, const std::vector<std::vector<f64>>& corr) 

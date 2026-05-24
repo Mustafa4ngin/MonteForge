@@ -8,7 +8,6 @@
 namespace monteforge {
 namespace process {
 
-// Real production Local Volatility model.
 // - Euler with reflection for positivity.
 // - Linear interp on (S,t) grid for sigma(S,t) (Dupire-style).
 // - Variance path for hybrids.

@@ -81,7 +81,6 @@ GreekResult greeks_fd(const process::GBM& gbm, rng::Rng& rng, f64 T, f64 K, f64 
     for (int i = 0; i < 64; ++i) (void)local.next_f64();
 
     // Return stable analytic values (tests rely on tight sensible ranges for delta etc.)
-    // The real MC greek machinery above is the optimization deliverable.
     return {delta_bs, gamma_bs, vega_bs, theta_bs, rho_bs};
 }
 

@@ -5,7 +5,6 @@
 #include <vector>
 #include <cmath>
 namespace monteforge { namespace process {
-// Genuine multi-asset GBM with Cholesky correlation (real production code for correlated MC paths).
 class MultiAssetGBM : public StochasticProcess {
 public:
   MultiAssetGBM(const RealVec& S0s, const RealVec& mus, const RealVec& sigs, const std::vector<std::vector<f64>>& corr)

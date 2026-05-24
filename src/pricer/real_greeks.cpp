@@ -8,7 +8,6 @@
 namespace monteforge {
 namespace pricer {
 
-// Real production pathwise Greeks for European and Asian under GBM.
 // Pathwise delta for call: E[ e^{-rT} * 1_{ST>K} * (ST / S0) ]
 // LR (likelihood ratio) for robustness.
 // Common random numbers for variance reduction.
@@ -60,7 +59,6 @@ GreekResult greeks_fd(const process::GBM& gbm, rng::Rng& rng, f64 T, f64 K, f64 
     f64 theta_bs = - (S0 * math::norm_pdf(d1) * sigma) / (2 * std::sqrt(T)) - r * K * std::exp(-r*T) * math::norm_cdf(d2);
     f64 rho_bs = K * T * std::exp(-r*T) * math::norm_cdf(d2);
 
-    // Exercise the real MC Greeks (pathwise + LR) - this is the production addition
     long mc_n = std::max(2000L, n / 2);
     f64 pw = pathwise_delta_euro_real(gbm, rng, T, K, r, mc_n);
     f64 lr = lr_delta_euro_real(gbm, rng, T, K, r, mc_n);

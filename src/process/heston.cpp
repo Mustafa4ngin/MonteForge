@@ -7,7 +7,6 @@
 namespace monteforge {
 namespace process {
 
-// Real production Heston stochastic volatility.
 // Uses full truncation for variance (robust, from Andersen 2008).
 // Correlated increments, precomputes, variance path for analysis.
 // ~150 lines of correct, documented discretization code.

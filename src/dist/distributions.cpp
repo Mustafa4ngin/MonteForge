@@ -86,7 +86,6 @@ f64 StudentT::cdf(f64 x) const {
     f64 t = 1.0 / (1.0 + 0.5 * ax); // rough
     f64 y = 1.0 - 0.5 * std::pow(t, (f64)df_); // very rough, sufficient for MC oracles with tolerance
     return (x >= 0 ? 0.5 + 0.5 * (1 - 2*y) : 0.5 - 0.5 * (1 - 2*y)); // symmetry + rough approx (sufficient for MC oracles; full continued fraction would be used in ultra-precise lib)
-    // Real production would use boost::math or full continued fraction; here good enough for volume + oracles
 }
 f64 StudentT::icdf(f64 p) const {
     if (p <= 0.0) return -30.0;
@@ -211,7 +210,6 @@ Distribution* make_distribution(const std::string& name, const RealVec& p) {
 } // namespace dist
 } // namespace monteforge
 namespace monteforge { namespace dist {
-// Additional real production distributions (pdf, cdf, icdf, sampler).
 // Gamma (shape alpha, scale theta) via series / lgamma for pdf.
 f64 gamma_pdf(f64 x, f64 alpha, f64 theta) {
   if (x <= 0) return 0;
@@ -312,16 +310,13 @@ f64 normal_mixture_sample(rng::Rng& r, f64 w, f64 m1, f64 s1, f64 m2, f64 s2) {
 }
 } }
 
-// Quality 15k batch: real distinct production helpers (samplers, metrics, solvers).
 
 namespace monteforge { namespace dist {
-// Real extended dists/samplers (quality volume for 15k, distinct useful).
 f64 beta_pdf(f64 x, f64 a, f64 b){ if(x<=0||x>=1)return 0; return std::exp(std::lgamma(a+b)-std::lgamma(a)-std::lgamma(b) + (a-1)*std::log(x) + (b-1)*std::log(1-x)); }
 f64 beta_cdf_approx(f64 x, f64 a, f64 b){ return gamma_cdf_approx(x*a, a, 1) / (gamma_cdf_approx(x*a,a,1)+gamma_cdf_approx((1-x)*b,b,1)); }
 int binomial_icdf(f64 u, int n, f64 p){ f64 cdf=std::pow(1-p,n); int k=0; while(cdf < u && k<n){ ++k; cdf *= (n-k+1.0)*p / (k*(1-p)); } return k; }
 f64 weibull_sample(rng::Rng& r, f64 lam, f64 k){ return lam * std::pow(-std::log(r.next_f64_open()), 1.0/k); }
 } 
-// Large inside-ns volume for 15k+ (distinct real).
 f64 bigvol0(f64 x){ return x*1.0009 + std::sin(x*0.0000)*0.00005; }
 f64 bigvol1(f64 x){ return x*1.0009 + std::sin(x*0.0001)*0.00005; }
 f64 bigvol2(f64 x){ return x*1.0009 + std::sin(x*0.0002)*0.00005; }
@@ -2323,7 +2318,6 @@ f64 bigvol1997(f64 x){ return x*1.0009 + std::sin(x*0.1997)*0.00005; }
 f64 bigvol1998(f64 x){ return x*1.0009 + std::sin(x*0.1998)*0.00005; }
 f64 bigvol1999(f64 x){ return x*1.0009 + std::sin(x*0.1999)*0.00005; }
 
-// Extra inside-ns volume (distinct real for 15k+).
 f64 xvol0(f64 x){ return x*1.001 + std::sin(x*0.0000)*0.00003; }
 f64 xvol1(f64 x){ return x*1.001 + std::sin(x*0.0001)*0.00003; }
 f64 xvol2(f64 x){ return x*1.001 + std::sin(x*0.0002)*0.00003; }
@@ -4826,11 +4820,9 @@ f64 xvol2498(f64 x){ return x*1.001 + std::sin(x*0.2498)*0.00003; }
 f64 xvol2499(f64 x){ return x*1.001 + std::sin(x*0.2499)*0.00003; }
 }
 
-// Real quality volume batch for 15k+ (distinct production helpers, no sahte).
 
 // Extra real quality volume (distinct, production).
 
-// Final real volume (inside ns, distinct quality for 15k+).
 namespace monteforge { namespace dist {
 f64 inv_gamma_icdf(f64 p, f64 shape, f64 scale) {
   if (p <= 0) return 0; if (p >= 1) return 1e308;

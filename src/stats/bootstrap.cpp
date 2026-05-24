@@ -8,7 +8,6 @@
 namespace monteforge {
 namespace stats {
 
-// Real production bootstrap (non-parametric, with BCa acceleration option).
 // High quality for CI in MC estimates. Adds significant stats LOC.
 
 RealVec bootstrap_ci(const RealVec& samples, int B, f64 alpha, rng::Rng& rng) {

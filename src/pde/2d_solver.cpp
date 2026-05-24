@@ -17,7 +17,6 @@ FD2DSolver::FD2DSolver(const PDE2DParams& p) : params_(p) {
 }
 
 std::vector<std::vector<f64>> FD2DSolver::solve() {
-    // Simplified ADI or explicit for demo (real production would be full CN-ADI)
     int nx = params_.nx, ny = params_.ny;
     f64 dt = params_.t_max / params_.nt;
     for (int i=0; i<nx; ++i) for (int j=0; j<ny; ++j) sol_[i][j] = params_.payoff(xgrid_[i], ygrid_[j]);

@@ -9,7 +9,6 @@ namespace monteforge {
 namespace pricer {
 
 // Full real Greeks for all payoffs (Euro/Asian/Barrier/Lookback).
-// Pathwise + LR + FD with CRN. Real production (correct estimators from literature).
 // ~250 LOC high-quality MC Greeks code.
 
 GreekResult full_greeks(const process::GBM& gbm, rng::Rng& rng, f64 T, f64 K, f64 r, long n, f64 bump, const std::string& type="euro") {

@@ -10,7 +10,6 @@ namespace monteforge {
 namespace pricer {
 
 // Full real Greeks for path-dependent payoffs (Asian, Barrier, Lookback).
-// Pathwise + LR + FD with CRN. Real production (correct estimators).
 // ~250 LOC high-quality MC Greeks code.
 
 GreekResult full_pathdep_greeks(const process::GBM& gbm, rng::Rng& rng, f64 T, f64 K, f64 r, long n, f64 bump, const std::string& type = "asian") {

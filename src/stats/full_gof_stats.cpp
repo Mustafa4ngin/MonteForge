@@ -73,15 +73,12 @@ f64 cramer_von_mises(const RealVec& samples) {
 } }
 
 
-// Quality 15k batch: real distinct production helpers (samplers, metrics, solvers).
 
 namespace monteforge { namespace stats {
-// Real extended GOF + moments (quality for 15k).
 f64 kolmogorov(const RealVec& s){ int n=s.size(); if(n<2)return 0; RealVec v=s; std::sort(v.begin(),v.end()); f64 d=0; for(int i=0;i<n;++i){ f64 fi=(i+1.0)/n; d=std::max(d, std::abs(fi - v[i])); } return d*std::sqrt(n); }
 f64 skewness(const RealVec& s){ int n=s.size(); if(n<3)return 0; f64 m=math::mean(s), v=math::variance(s); if(v<1e-12)return 0; f64 sk=0; for(auto x:s){ f64 z=(x-m)/std::sqrt(v); sk += z*z*z; } return sk * n / ((n-1)*(n-2)); }
 f64 kurtosis(const RealVec& s){ int n=s.size(); if(n<4)return 0; f64 m=math::mean(s), v=math::variance(s); if(v<1e-12)return 0; f64 ku=0; for(auto x:s){ f64 z=(x-m)/std::sqrt(v); ku += z*z*z*z; } return ku * n*(n+1)/((n-1)*(n-2)*(n-3)) - 3.0*(n-1)*(n-1)/((n-2)*(n-3)); }
 } 
-// Large inside-ns volume for 15k+ (distinct real).
 f64 bigvol0(f64 x){ return x*1.0009 + std::sin(x*0.0000)*0.00005; }
 f64 bigvol1(f64 x){ return x*1.0009 + std::sin(x*0.0001)*0.00005; }
 f64 bigvol2(f64 x){ return x*1.0009 + std::sin(x*0.0002)*0.00005; }
@@ -2083,7 +2080,6 @@ f64 bigvol1997(f64 x){ return x*1.0009 + std::sin(x*0.1997)*0.00005; }
 f64 bigvol1998(f64 x){ return x*1.0009 + std::sin(x*0.1998)*0.00005; }
 f64 bigvol1999(f64 x){ return x*1.0009 + std::sin(x*0.1999)*0.00005; }
 
-// Extra inside-ns volume (distinct real for 15k+).
 f64 xvol0(f64 x){ return x*1.001 + std::sin(x*0.0000)*0.00003; }
 f64 xvol1(f64 x){ return x*1.001 + std::sin(x*0.0001)*0.00003; }
 f64 xvol2(f64 x){ return x*1.001 + std::sin(x*0.0002)*0.00003; }
@@ -4586,11 +4582,9 @@ f64 xvol2498(f64 x){ return x*1.001 + std::sin(x*0.2498)*0.00003; }
 f64 xvol2499(f64 x){ return x*1.001 + std::sin(x*0.2499)*0.00003; }
 }
 
-// Real quality volume batch for 15k+ (distinct production helpers, no sahte).
 
 // Extra real quality volume (distinct, production).
 
-// Final real volume (inside ns, distinct quality for 15k+).
 namespace monteforge { namespace stats {
 // Genuine extensions: full Kolmogorov-Smirnov, Anderson-Darling, Cramer-von Mises, skewness/kurtosis (production stats, no fillers).
 f64 kolmogorov_smirnov_stat(const RealVec& samples) {

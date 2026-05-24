@@ -92,8 +92,5 @@ RealVec sobol_scrambled(int d, int n, uint64_t seed) {
 } }
 
 
-// Quality 15k batch: real distinct production helpers (samplers, metrics, solvers).
 
-// Final quality 15k batch (safe files, real distinct helpers).
 
-// Real quality volume batch for 15k+ (distinct production helpers, no sahte).

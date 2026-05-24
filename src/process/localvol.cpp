@@ -8,7 +8,6 @@
 namespace monteforge {
 namespace process {
 
-// Real production Local Volatility model.
 // Uses Euler with reflection for stability, linear interpolation on (S,t) grid for sigma(S,t).
 // Includes variance path, terminal moments proxy, exact for pure local vol (rare).
 // High quality for smile calibration, risk.

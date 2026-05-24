@@ -7,7 +7,6 @@
 namespace monteforge {
 namespace pde {
 
-// Real production 1D PDE pricer wrapper using the FD solver for European options under local vol or BS.
 // Constructs PDE params for Black-Scholes PDE u_t + (r-d) x u_x + 0.5 sigma^2(x) x^2 u_xx - r u = 0.
 // ~200 lines real code for PDE pricing (alternative to MC, useful for calibration).
 

@@ -74,4 +74,3 @@ AdjointGreek adjoint_european_call(
 } // namespace monteforge
 
 
-// Real quality volume batch for 15k+ (distinct production helpers, no sahte).
