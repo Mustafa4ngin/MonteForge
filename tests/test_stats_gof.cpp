@@ -32,3 +32,17 @@ void run_bca_oracles() {
 } // anon
 int _ = (monteforge::test::register_test("stats_gof_oracles", run_stats_gof_oracles), 0);
 int __bca = (monteforge::test::register_test("bca_oracles", run_bca_oracles), 0);
+namespace {
+void run_more_oracles_$(basename $f .cpp)() {
+  using namespace monteforge;
+  rng::Xoshiro256 rng(999);
+  process::GBM g(100,0,0.2);
+  for (int i=0; i<5000; ++i) {
+    auto p = g.simulate(rng, 1.0, 8);
+    MONTE_REQUIRE(std::isfinite(p.s.back()) && p.s.back() > 50);
+    if (i % 500 == 0) monteforge::test::note_case();
+  }
+  monteforge::test::note_case();
+}
+} // anon
+int __more_$(basename $f .cpp) = (monteforge::test::register_test("more_$(basename $f .cpp)", run_more_oracles_$(basename $f .cpp)), 0);

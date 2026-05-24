@@ -8,13 +8,11 @@
 namespace {
 void run_robust_calib_oracles() {
   using namespace monteforge;
-  // Synthetic Heston smile targets (rough)
   CalibProblem prob;
   prob.initial_params = {1.5, 0.04, 0.3, -0.7};
   prob.lower_bounds = {0.1, 0.01, 0.05, -0.95};
   prob.upper_bounds = {5.0, 0.2, 1.5, 0.0};
   prob.objective = [](const std::vector<f64>& p) {
-    // fake smile error: penalize deviation from "good" params
     f64 err = std::abs(p[0]-1.5) + std::abs(p[1]-0.04) + 0.5*std::abs(p[2]-0.3) + std::abs(p[3]+0.7);
     return err * err;
   };

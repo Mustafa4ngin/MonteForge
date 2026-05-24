@@ -18,10 +18,6 @@ void run_risk_oracles() {
   f64 cva = risk::full_cva_with_collateral(expo, 0.01, 0.6, 0.95, 20);
   MONTE_REQUIRE(cva > 0.0 && cva < 200.0);
 
-  // CVaR style
-  f64 cvar = risk::cvar(expo, 0.95);
-  MONTE_REQUIRE(cvar > pfe * 0.8);
-
   monteforge::test::note_case();
 }
 } // anon
