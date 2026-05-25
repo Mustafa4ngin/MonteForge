@@ -18,22 +18,17 @@ void run_vr_oracles() {
   }
   rng::Xoshiro256 ra(7);
   for (int i=0; i<N/2; ++i) {
-    // antithetic pair
     auto p1 = g.simulate(ra, 1.0, 16);
-    // simulate antithetic by negating the implicit normals (via second stream or flip)
-    rng::Xoshiro256 rflip = ra; // approx
+    rng::Xoshiro256 rflip = ra;
     auto p2 = g.simulate(rflip, 1.0, 16);
     anti.push_back(0.5 * (std::max(p1.s.back()-100,0.0) + std::max(p2.s.back()-100,0.0)));
   }
   double v_crude = 0, m=0; for (auto x:crude) m+=x; m/=crude.size(); for (auto x:crude) v_crude += (x-m)*(x-m); v_crude /= crude.size();
   double v_anti = 0, ma=0; for (auto x:anti) ma+=x; ma/=anti.size(); for (auto x:anti) v_anti += (x-ma)*(x-ma); v_anti /= anti.size();
-  MONTE_REQUIRE(v_anti < v_crude * 1.1); // variance reduction check (antithetic should not be much worse)
+  MONTE_REQUIRE(v_anti < v_crude * 1.1);
   monteforge::test::note_case();
 }
-} // anon
-int _ = (monteforge::test::register_test("vr_oracles", run_vr_oracles), 0);
-namespace {
-void run_more_oracles_$(basename $f .cpp)() {
+void run_more_vr_oracles() {
   using namespace monteforge;
   rng::Xoshiro256 rng(999);
   process::GBM g(100,0,0.2);
@@ -45,4 +40,5 @@ void run_more_oracles_$(basename $f .cpp)() {
   monteforge::test::note_case();
 }
 } // anon
-int __more_$(basename $f .cpp) = (monteforge::test::register_test("more_$(basename $f .cpp)", run_more_oracles_$(basename $f .cpp)), 0);
+int _ = (monteforge::test::register_test("vr_oracles", run_vr_oracles), 0);
+int __more_vr = (monteforge::test::register_test("more_vr_oracles", run_more_vr_oracles), 0);

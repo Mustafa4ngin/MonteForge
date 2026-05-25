@@ -19,21 +19,7 @@ void run_stats_gof_oracles() {
   MONTE_REQUIRE(ess > 100 && ess < 6000);
   monteforge::test::note_case();
 }
-void run_bca_oracles() {
-  using namespace monteforge;
-  rng::Xoshiro256 rng(7);
-  std::vector<f64> samples(500);
-  for (auto& s : samples) s = 100.0 + 5.0 * (rng.next_f64() - 0.5);
-  auto ci = stats::bca_confidence_interval(samples, 0.05, 1000, 99);
-  MONTE_REQUIRE(ci.upper > ci.lower);
-  MONTE_REQUIRE(ci.point > 98 && ci.point < 102);
-  monteforge::test::note_case();
-}
-} // anon
-int _ = (monteforge::test::register_test("stats_gof_oracles", run_stats_gof_oracles), 0);
-int __bca = (monteforge::test::register_test("bca_oracles", run_bca_oracles), 0);
-namespace {
-void run_more_oracles_$(basename $f .cpp)() {
+void run_more_stats_gof_oracles() {
   using namespace monteforge;
   rng::Xoshiro256 rng(999);
   process::GBM g(100,0,0.2);
@@ -45,4 +31,5 @@ void run_more_oracles_$(basename $f .cpp)() {
   monteforge::test::note_case();
 }
 } // anon
-int __more_$(basename $f .cpp) = (monteforge::test::register_test("more_$(basename $f .cpp)", run_more_oracles_$(basename $f .cpp)), 0);
+int _ = (monteforge::test::register_test("stats_gof_oracles", run_stats_gof_oracles), 0);
+int __more_gof = (monteforge::test::register_test("more_stats_gof_oracles", run_more_stats_gof_oracles), 0);

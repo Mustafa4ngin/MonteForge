@@ -28,10 +28,7 @@ void run_convergence_oracles() {
   }
   monteforge::test::note_case();
 }
-} // anon
-int _ = (monteforge::test::register_test("convergence_oracles", run_convergence_oracles), 0);
-namespace {
-void run_more_oracles_$(basename $f .cpp)() {
+void run_more_convergence_oracles() {
   using namespace monteforge;
   rng::Xoshiro256 rng(999);
   process::GBM g(100,0,0.2);
@@ -43,4 +40,5 @@ void run_more_oracles_$(basename $f .cpp)() {
   monteforge::test::note_case();
 }
 } // anon
-int __more_$(basename $f .cpp) = (monteforge::test::register_test("more_$(basename $f .cpp)", run_more_oracles_$(basename $f .cpp)), 0);
+int _ = (monteforge::test::register_test("convergence_oracles", run_convergence_oracles), 0);
+int __more_convergence = (monteforge::test::register_test("more_convergence_oracles", run_more_convergence_oracles), 0);
