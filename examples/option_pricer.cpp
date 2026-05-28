@@ -1,6 +1,7 @@
 #include "monteforge/process.hpp"
 #include "monteforge/rng.hpp"
 #include "monteforge/pricer.hpp"
+#include "monteforge/fft_pricer.hpp"
 #include <iostream>
 #include <vector>
 #include <iomanip>
@@ -23,14 +24,14 @@ int main() {
     }
     double mc_price = sum / n_paths;
     std::vector<double> strikes = {strike};
-    auto charf = [&](std::complex<double> u){ 
-        double v0=0.04, kappa=1.2, theta=0.04, sig=0.3, rho=-0.65;
+    auto charf = [](std::complex<double> u) -> std::complex<double> {
+        double S0=100, r=0, T=1.0, v0=0.04, kappa=1.2, theta=0.04, sig=0.3, rho=-0.65;
         double a = kappa * theta; std::complex<double> I(0,1);
         std::complex<double> d = std::sqrt( (rho*sig*I*u - kappa)*(rho*sig*I*u - kappa) - sig*sig*(I*u + u*u) );
         std::complex<double> g = (kappa - rho*sig*I*u - d) / (kappa - rho*sig*I*u + d);
-        std::complex<double> C = 0*I*u*T + (a/sig/sig)*((kappa - rho*sig*I*u - d)*T - 2.0*std::log((1.0 - g*std::exp(-d*T))/(1.0 - g)));
+        std::complex<double> C = r*I*u*T + (a/sig/sig)*((kappa - rho*sig*I*u - d)*T - 2.0*std::log((1.0 - g*std::exp(-d*T))/(1.0 - g)));
         std::complex<double> D = ((kappa - rho*sig*I*u - d)/sig/sig) * (1.0 - std::exp(-d*T)) / (1.0 - g*std::exp(-d*T));
-        return std::exp(C + D * v0 + I * u * std::log(100.0));
+        return std::exp(C + D * v0 + I * u * std::log(S0));
     };
     auto fftp = pricer::carr_madan_call_prices(100.0, 0.0, T, strikes, charf, 1.5, 2048, 0.25);
     std::cout << std::fixed << std::setprecision(6);
