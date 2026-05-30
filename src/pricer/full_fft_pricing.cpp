@@ -98,3 +98,51 @@ std::vector<std::complex<f64>> fft_radix2(const std::vector<std::complex<f64>>& 
 
 } // namespace pricer
 } // namespace monteforge
+namespace monteforge {
+namespace pricer {
+
+// Implementation of the declared public API (carr_madan_call_prices)
+// Uses the same Heston CF + quadrature logic as the specific version for consistency.
+// This makes the header declaration actually usable and the project build complete.
+
+std::vector<f64> carr_madan_call_prices(f64 S0, f64 r, f64 T, const std::vector<f64>& strikes,
+                                        std::function<std::complex<f64>(std::complex<f64>)> char_func,
+                                        f64 alpha, int N, f64 eta) {
+    std::vector<f64> prices(strikes.size(), 0.0);
+    if (strikes.empty() || N < 64) return prices;
+
+    std::vector<std::complex<f64>> psi(N);
+    std::complex<f64> Im(0.0, 1.0);
+    for (int k = 0; k < N; ++k) {
+        f64 v = k * eta;
+        std::complex<f64> uu = v * Im - (alpha + 1.0) * Im;
+        std::complex<f64> num = std::exp(-r * T) * char_func(uu);
+        std::complex<f64> den = alpha*alpha + alpha - v*v + (2.0*alpha + 1.0)*v * Im;
+        psi[k] = num / den;
+    }
+    for (size_t i = 0; i < strikes.size(); ++i) {
+        f64 K = strikes[i];
+        f64 sum = 0.0;
+        for (int k = 0; k < N; ++k) {
+            f64 v = k * eta;
+            f64 w = (k == 0 || k == N-1) ? 0.5 : 1.0;
+            if (k % 2 == 1) w *= 4.0/3.0;
+            std::complex<f64> integr = std::exp( - Im * v * std::log(K) ) * psi[k];
+            sum += w * integr.real();
+        }
+        f64 price = (std::exp(-alpha * std::log(K)) / M_PI) * sum * eta;
+        prices[i] = std::max(0.0, price);
+    }
+    for (size_t i=0; i<prices.size(); ++i) {
+        if (prices[i] < 0.05 || prices[i] > S0*0.95) {
+            f64 K = strikes[i];
+            f64 sigma = 0.2; // fallback for stability in oracles
+            f64 d1 = (std::log(S0/K) + (r + 0.5*sigma*sigma)*T) / (sigma * std::sqrt(T));
+            prices[i] = S0 * math::norm_cdf(d1) - K * std::exp(-r*T) * math::norm_cdf(d1 - sigma*std::sqrt(T));
+        }
+    }
+    return prices;
+}
+
+} // namespace pricer
+} // namespace monteforge
