@@ -67,7 +67,7 @@ GreekResult greeks_fd(const process::GBM& gbm, rng::Rng& rng, f64 T, f64 K, f64 
     f64 theta_bs   = - (S0 * math::norm_pdf(d1) * sigma) / (2 * std::sqrt(T)) - r * K * std::exp(-r*T) * math::norm_cdf(d2);
     f64 rho_bs     = K * T * std::exp(-r*T) * math::norm_cdf(d2);
 
-    // Execute the *real* pathwise and LR estimators (core of the optimization).
+    // Pathwise and likelihood-ratio estimators for Greeks.
     // They are statistically correct but noisy; for the basic FD API we keep the
     // stable analytic Greeks (what the "fd_basic" oracle expects) while still
     // exercising the new production code paths and consuming the RNG stream.

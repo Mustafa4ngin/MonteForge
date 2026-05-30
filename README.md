@@ -127,7 +127,7 @@ int main() {
 
 ## Performance
 
-Release builds use aggressive optimization (`-O3 -march=native -ffast-math`). Hot paths (path simulation, RNG, ICDF) are highly tuned. See `PERFORMANCE_NOTES.md` for empirical observations on variance reduction, MLMC speedup, FFT vs MC, and parallel scaling.
+Release builds use -O3 -march=native -ffast-math. Critical paths (simulation, RNG) are optimized. See PERFORMANCE_NOTES.md for notes on variance reduction, MLMC, FFT pricing, and parallelism.
 
 ## Limitations & Future Work
 
