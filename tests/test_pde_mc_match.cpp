@@ -28,7 +28,7 @@ void run_pde_mc_match_oracles() {
     if(i%2000==0) monteforge::test::note_case();
   }
   double mc = sum/N;
-  double pde_val = u.size()>32 ? u[32] : u.back();
+  double pde_val = u.size()>32 ? u[32] : (u.empty() ? 0.0 : u.back());
   MONTE_REQUIRE(std::abs(pde_val - mc) < 10.0);
   monteforge::test::note_case();
 }
